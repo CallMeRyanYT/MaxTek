@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaxTek // Gaming Hub</title>
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge" id="brand-logo">MT</span>
+        <div>
+          <h1>MAXTEK <span class="brand-sub" id="brand-sub-label">// GAMING HUB</span></h1>
+          <p class="subtitle" id="brand-subtitle">Performance Hub · Aim Lab · Game Utilities</p>
+        </div>
+      </div>
+
+      <div class="topbar-status" id="topbar-status">
+        <div class="pill" id="active-game-pill">
+          <span class="dot dot-idle" id="active-game-dot"></span>
+          <span id="active-game-label">Chilling on Desktop</span>
+        </div>
+        <div class="pill" id="session-timer-pill" title="Local session timer (click to reset)">
+          <span class="timer-dot"></span>
+          <span id="session-timer-label">Session 00:00:00</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="check-updates-btn" title="Check for a newer version of MaxTek">
+          Check Updates <span class="ver-pill" id="app-version-label">v2.0.0</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="update-banner" class="update-banner" style="display: none;">
+      <div class="update-banner-left">
+        <strong id="update-banner-title">Update Available!</strong>
+        <span id="update-banner-msg" class="muted small">Checking...</span>
+        <div class="bar update-bar" id="update-progress-wrap" style="display: none;">
+          <div class="bar-fill bar-cyan" id="update-progress-bar"></div>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary btn-sm" id="update-install-btn">Update &amp; Restart Now</button>
+        <button class="btn btn-secondary btn-sm" id="update-dismiss-btn">Later</button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" id="main-nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="matches" role="tab">Match &amp; K/D Tracker</button>
+      <button class="tab-btn" data-tab="aimlab" role="tab">Aim &amp; Speed Lab</button>
+      <button class="tab-btn" data-tab="sens" role="tab">Sens &amp; Crosshair</button>
+      <button class="tab-btn" data-tab="network" role="tab">Ping &amp; Backups</button>
+    </nav>
+
+    <main class="content" id="main-content">
+      <!-- TAB 1: MATCH & K/D TRACKER (DEFAULT LANDING TAB) -->
+      <section class="tab-panel active" id="tab-matches">
+        <div class="grid-4">
+          <article class="card metric-card">
+            <span class="metric-label">MATCHES LOGGED</span>
+            <strong class="metric-value" id="match-stat-total">0</strong>
+            <span class="metric-sub" id="match-stat-wld">0W · 0L · 0D</span>
+          </article>
+          <article class="card metric-card">
+            <span class="metric-label">WIN RATE</span>
+            <strong class="metric-value" id="match-stat-wr">0.0%</strong>
+            <span class="metric-sub" id="match-stat-scope">All Games</span>
+            <div class="bar"><div class="bar-fill bar-cyan" id="match-stat-wr-bar"></div></div>
+          </article>
+          <article class="card metric-card">
+            <span class="metric-label">AVERAGE K/D</span>
+            <strong class="metric-value" id="match-stat-kd">0.00</strong>
+            <span class="metric-sub" id="match-stat-kda">0 K / 0 D / 0 A</span>
+          </article>
+          <article class="card metric-card">
+            <span class="metric-label">CURRENT STREAK</span>
+            <strong class="metric-value" id="match-stat-streak">--</strong>
+            <span class="metric-sub" id="match-stat-bestkd">Best K/D: 0.00</span>
+          </article>
+        </div>
+
+        <div class="grid-2-matches">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Log Match &amp; K/D</h2>
+                <span class="muted small">Saved locally on your PC in JSON storage</span>
+              </div>
+              <button class="btn btn-primary btn-sm" id="match-log-btn">Log Match</button>
+            </div>
+            <div class="form-grid-3">
+              <div class="form-row">
+                <label for="match-game">Game</label>
+                <input type="text" id="match-game" list="match-games-list" placeholder="Valorant, CS2, Apex..." />
+                <datalist id="match-games-list"></datalist>
+              </div>
+              <div class="form-row">
+                <label for="match-result">Result</label>
+                <select id="match-result">
+                  <option value="WIN">WIN</option>
+                  <option value="LOSS">LOSS</option>
+                  <option value="DRAW">DRAW</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="match-score">Score (Optional)</label>
+                <input type="text" id="match-score" placeholder="13-9" />
+              </div>
+            </div>
+            <div class="form-grid-3">
+              <div class="form-row">
+                <label for="match-kills">Kills</label>
+                <input type="number" id="match-kills" value="20" min="0" max="999" />
+              </div>
+              <div class="form-row">
+                <label for="match-deaths">Deaths</label>
+                <input type="number" id="match-deaths" value="10" min="0" max="999" />
+              </div>
+              <div class="form-row">
+                <label for="match-assists">Assists</label>
+                <input type="number" id="match-assists" value="5" min="0" max="999" />
+              </div>
+            </div>
+            <div class="form-row" style="margin-bottom: 0;">
+              <label for="match-note">Map / Mode Note (Optional)</label>
+              <input type="text" id="match-note" placeholder="e.g. Ranked · Ascent" />
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Recent Matches</h2>
+                <span class="muted small" id="match-summary-line">0 matches · 0.0% Win Rate · 0.00 Avg K/D</span>
+              </div>
+              <div class="filter-controls">
+                <label for="match-filter-select" class="sr-only">Filter by game</label>
+                <select id="match-filter-select" class="select-sm">
+                  <option value="all">All Games</option>
+                </select>
+              </div>
+            </div>
+            <div id="match-filter-chips" class="preset-chips" style="margin-bottom: 10px;"></div>
+            <div class="table-wrap match-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Game</th>
+                    <th>Result</th>
+                    <th>Score</th>
+                    <th>K/D/A</th>
+                    <th>K/D</th>
+                    <th>When</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="match-table-body">
+                  <tr><td colspan="7" class="muted">No matches logged yet. Add your first match on the left to start tracking Win Rate and K/D.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <!-- CLEAN LOCAL-ONLY HARDWARE & GAME CHECKUP SUMMARY CARD -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Hardware &amp; Game Checkup</h2>
+              <span class="muted small" id="hw-uptime-line">Live local hardware snapshot · No background cloud logging</span>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="run-audit-btn">Run Checkup</button>
+          </div>
+
+          <div class="grid-4" style="margin-bottom: 14px;">
+            <div class="hw-mini-card">
+              <span class="metric-label">CPU</span>
+              <strong class="hw-mini-val" id="hw-cpu">--%</strong>
+              <span class="metric-sub" id="hw-cpu-meta">Detecting processor...</span>
+              <div class="bar"><div class="bar-fill bar-cyan" id="hw-cpu-bar"></div></div>
+            </div>
+            <div class="hw-mini-card">
+              <span class="metric-label">RAM</span>
+              <strong class="hw-mini-val" id="hw-mem">--%</strong>
+              <span class="metric-sub" id="hw-mem-meta">-- / -- GB</span>
+              <div class="bar"><div class="bar-fill bar-purple" id="hw-mem-bar"></div></div>
+            </div>
+            <div class="hw-mini-card">
+              <span class="metric-label">GPU</span>
+              <strong class="hw-mini-val" id="hw-gpu">--</strong>
+              <span class="metric-sub" id="hw-gpu-meta">Detecting graphics card...</span>
+              <div class="bar"><div class="bar-fill bar-green" id="hw-gpu-bar"></div></div>
+            </div>
+            <div class="hw-mini-card">
+              <span class="metric-label">EDGE PING</span>
+              <strong class="hw-mini-val" id="hw-ping">-- ms</strong>
+              <span class="metric-sub" id="hw-ping-meta">1.1.1.1 quick check</span>
+              <div class="bar"><div class="bar-fill bar-amber" id="hw-ping-bar"></div></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="subcard-head">
+                <h3>Readiness Checkup</h3>
+              </div>
+              <div id="audit-output" class="audit-list">
+                <p class="muted small">Click "Run Checkup" to inspect your Windows power plan, free RAM, background apps, and edge ping locally.</p>
+              </div>
+            </div>
+
+            <div>
+              <div class="subcard-head">
+                <h3>Top RAM Apps</h3>
+                <span class="muted small" id="proc-total">0 apps running</span>
+              </div>
+              <div class="table-wrap compact-table">
+                <table>
+                  <thead>
+                    <tr><th>App</th><th>Windows</th><th>RAM Used</th></tr>
+                  </thead>
+                  <tbody id="top-processes-body">
+                    <tr><td colspan="3" class="muted">Sampling local processes...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 2: AIM & SPEED LAB -->
+      <section class="tab-panel" id="tab-aimlab">
+        <div class="grid-4">
+          <article class="card metric-card">
+            <span class="metric-label">BEST GRIDSHOT</span>
+            <strong class="metric-value" id="pb-gridshot-score">--</strong>
+            <span class="metric-sub" id="pb-gridshot-meta">No local run saved yet</span>
+          </article>
+          <article class="card metric-card">
+            <span class="metric-label">FASTEST REACTION AVG</span>
+            <strong class="metric-value" id="pb-reaction-avg">-- ms</strong>
+            <span class="metric-sub" id="pb-reaction-meta">Complete 5 rounds to rank</span>
+          </article>
+          <article class="card metric-card">
+            <span class="metric-label">PEAK MOUSE HZ / CPS</span>
+            <strong class="metric-value" id="pb-input-hz">-- Hz</strong>
+            <span class="metric-sub" id="pb-input-meta">Best CPS: --</span>
+          </article>
+          <article class="card metric-card">
+            <span class="metric-label">LOCAL RUNS SAVED</span>
+            <strong class="metric-value" id="pb-runs-count">0</strong>
+            <span class="metric-sub">Personal bests stored locally</span>
+          </article>
+        </div>
+
+        <div class="grid-2-wide">
+          <article class="card">
+            <div class="card-head">
+              <h2>Target Aim Trainer (30s)</h2>
+              <div class="btn-group">
+                <button class="btn btn-primary btn-sm" id="gridshot-start-btn">Start 30s Run</button>
+                <button class="btn btn-secondary btn-sm" id="gridshot-reset-btn">Reset</button>
+              </div>
+            </div>
+            <div class="aim-hud">
+              <div><span>TIME</span><strong id="gs-time">30.0s</strong></div>
+              <div><span>HITS</span><strong id="gs-hits">0</strong></div>
+              <div><span>ACCURACY</span><strong id="gs-acc">100%</strong></div>
+              <div><span>STREAK</span><strong id="gs-streak">0</strong></div>
+              <div><span>RANK</span><strong id="gs-rank">--</strong></div>
+            </div>
+            <canvas id="gridshot-canvas" width="760" height="380" class="aim-canvas"></canvas>
+            <p class="muted small">Every finished run awards an esports rank (Bronze → Radiant) and saves your personal bests locally.</p>
+          </article>
+
+          <div class="stack">
+            <article class="card">
+              <div class="card-head">
+                <h2>Reaction Speed Test (5 Rounds)</h2>
+                <span class="tag" id="rt-round-tag">0 / 5</span>
+              </div>
+              <div id="reaction-pad" class="reaction-pad state-idle">
+                <strong id="rt-main-text">Click to Start Reaction Test</strong>
+                <span id="rt-sub-text">Wait for neon red flash, then click as fast as possible</span>
+              </div>
+              <div class="mini-stats">
+                <div><span>Fastest</span><strong id="rt-best">-- ms</strong></div>
+                <div><span>Average</span><strong id="rt-avg">-- ms</strong></div>
+                <div><span>Rank</span><strong id="rt-rank">--</strong></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2>Mouse Speed (Hz) &amp; Click Speed (CPS)</h2>
+                <button class="btn btn-secondary btn-sm" id="input-start-btn">Start 5s Test</button>
+              </div>
+              <div id="input-pad" class="input-pad">
+                <strong id="input-pad-title">Move Mouse Fast &amp; Spam Click Here</strong>
+                <span id="input-pad-sub">Tests your mouse refresh speed (Hz) + clicks per second</span>
+              </div>
+              <div class="mini-stats">
+                <div><span>Mouse Hz</span><strong id="in-hz">0 Hz</strong></div>
+                <div><span>Peak Hz</span><strong id="in-peak">0 Hz</strong></div>
+                <div><span>Clicks / Sec</span><strong id="in-cps">0.0</strong></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SENS & CROSSHAIR -->
+      <section class="tab-panel" id="tab-sens">
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-head">
+              <h2>Game Sensitivity Converter</h2>
+              <button class="btn btn-primary btn-sm" id="sens-save-btn">Save My Sens</button>
+            </div>
+            <div class="form-grid-3">
+              <div class="form-row">
+                <label for="sens-game">Your Main Game</label>
+                <select id="sens-game"></select>
+              </div>
+              <div class="form-row">
+                <label for="sens-value">Your Sens</label>
+                <input type="number" id="sens-value" step="0.01" value="0.35" min="0.001" />
+              </div>
+              <div class="form-row">
+                <label for="sens-dpi">Mouse DPI</label>
+                <input type="number" id="sens-dpi" step="50" value="800" min="100" max="32000" />
+              </div>
+            </div>
+            <div class="mini-stats">
+              <div><span>cm for 360° Turn</span><strong id="sens-cm360">--</strong></div>
+              <div><span>eDPI</span><strong id="sens-edpi">--</strong></div>
+              <div><span>Aim Style</span><strong id="sens-style">--</strong></div>
+            </div>
+            <div class="table-wrap tall-table">
+              <table>
+                <thead>
+                  <tr><th>Game</th><th>Type</th><th>Matching Sens</th><th>eDPI</th></tr>
+                </thead>
+                <tbody id="sens-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Crosshair Maker</h2>
+              <button class="btn btn-primary btn-sm" id="xhair-save-btn">Save Crosshair</button>
+            </div>
+            <canvas id="crosshair-canvas" width="480" height="220" class="xhair-canvas"></canvas>
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="xhair-name">Crosshair Name</label>
+                <input type="text" id="xhair-name" value="MaxTek Neon Red" />
+              </div>
+              <div class="form-row">
+                <label for="xhair-color">Color</label>
+                <input type="color" id="xhair-color" value="#ff1744" />
+              </div>
+              <div class="form-row">
+                <label for="xhair-length">Line Length (<span id="xhair-length-val">5</span>)</label>
+                <input type="range" id="xhair-length" min="0" max="16" step="1" value="5" />
+              </div>
+              <div class="form-row">
+                <label for="xhair-thickness">Thickness (<span id="xhair-thickness-val">2</span>)</label>
+                <input type="range" id="xhair-thickness" min="1" max="6" step="0.5" value="2" />
+              </div>
+              <div class="form-row">
+                <label for="xhair-gap">Center Gap (<span id="xhair-gap-val">3</span>)</label>
+                <input type="range" id="xhair-gap" min="0" max="14" step="1" value="3" />
+              </div>
+              <div class="form-row checkbox-row">
+                <label><input type="checkbox" id="xhair-dot" /> Center Dot</label>
+                <label><input type="checkbox" id="xhair-outline" checked /> Black Outline</label>
+              </div>
+            </div>
+            <label class="small muted">CS2 Copy-Paste Command</label>
+            <pre class="code-box" id="xhair-cs2-output"></pre>
+            <div id="xhair-presets-list" class="preset-chips"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 4: PING & BACKUPS -->
+      <section class="tab-panel" id="tab-network">
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-head">
+              <h2>Game Server Ping Checker</h2>
+              <button class="btn btn-primary btn-sm" id="net-run-btn">Test Ping Now</button>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="net-custom-host">Extra Server / IP (Optional)</label>
+                <input type="text" id="net-custom-host" placeholder="e.g. riotgames.com or 1.0.0.1" />
+              </div>
+              <div class="form-row">
+                <label for="net-count">Tests per Server</label>
+                <input type="number" id="net-count" value="4" min="1" max="8" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Server</th><th>Avg Ping</th><th>Best / Worst</th><th>Lag Spikes</th><th>Dropped</th><th>Rating</th></tr>
+                </thead>
+                <tbody id="net-results-body">
+                  <tr><td colspan="6" class="muted">Click "Test Ping Now" to check your live ping and lag stability.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Game Settings Backup Safe</h2>
+              <span class="tag" id="vault-count-tag">0 files saved</span>
+            </div>
+            <p class="muted">Back up your game keybinds &amp; settings files (<code>.cfg</code>, <code>.ini</code>, <code>.json</code>) locally with SHA-256 verification so game updates never wipe them.</p>
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="vault-game">Game Name</label>
+                <input type="text" id="vault-game" placeholder="cs2, valorant, minecraft..." value="cs2" />
+              </div>
+              <div class="form-row">
+                <label for="vault-label">Nickname</label>
+                <input type="text" id="vault-label" placeholder="My main binds" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="vault-path">File Path on Your PC</label>
+              <input type="text" id="vault-path" placeholder="C:\Program Files (x86)\Steam\...\autoexec.cfg" />
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary btn-sm" id="vault-snapshot-btn">Back Up File Now</button>
+            </div>
+            <div class="table-wrap" style="margin-top: 14px;">
+              <table>
+                <thead>
+                  <tr><th>Backup</th><th>Version</th><th>Hash</th><th>Last Saved</th><th></th></tr>
+                </thead>
+                <tbody id="vault-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/matches-view.js"></script>
+  <script src="/js/hardware-view.js"></script>
+  <script src="/js/aim-lab-view.js"></script>
+  <script src="/js/sens-view.js"></script>
+  <script src="/js/network-view.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
