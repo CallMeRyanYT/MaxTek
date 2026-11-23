@@ -6,3 +6,4 @@ Incremental preset verification and calibration summary.
 
 - `2026-02-01 20:40:13` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
 - `2026-02-01 20:49:09` **[sensitivity]** — Verified yaw-normalized cm/360 conversions across tactical and tracking FPS presets.
+- `2026-02-04 14:38:55` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
