@@ -1,0 +1,180 @@
+{
+  "games": [
+    {
+      "id": "valorant",
+      "name": "Valorant",
+      "genre": "Tactical FPS",
+      "yaw": 0.07,
+      "defaultFov": 103,
+      "processes": ["VALORANT-Win64-Shipping", "VALORANT"]
+    },
+    {
+      "id": "cs2",
+      "name": "Counter-Strike 2",
+      "genre": "Tactical FPS",
+      "yaw": 0.022,
+      "defaultFov": 90,
+      "processes": ["cs2"]
+    },
+    {
+      "id": "apex",
+      "name": "Apex Legends",
+      "genre": "Battle Royale",
+      "yaw": 0.022,
+      "defaultFov": 110,
+      "processes": ["r5apex", "r5apex_dx12"]
+    },
+    {
+      "id": "overwatch2",
+      "name": "Overwatch 2",
+      "genre": "Hero Shooter",
+      "yaw": 0.0066,
+      "defaultFov": 103,
+      "processes": ["Overwatch"]
+    },
+    {
+      "id": "fortnite",
+      "name": "Fortnite",
+      "genre": "Battle Royale",
+      "yaw": 0.005555,
+      "defaultFov": 80,
+      "processes": ["FortniteClient-Win64-Shipping"]
+    },
+    {
+      "id": "r6siege",
+      "name": "Rainbow Six Siege",
+      "genre": "Tactical FPS",
+      "yaw": 0.005729578,
+      "defaultFov": 90,
+      "processes": ["RainbowSix", "RainbowSix_Vulkan", "RainbowSix_DX11"]
+    },
+    {
+      "id": "cod",
+      "name": "Call of Duty (MW / Warzone)",
+      "genre": "Arcade FPS",
+      "yaw": 0.0066,
+      "defaultFov": 120,
+      "processes": ["cod", "ModernWarfare", "BlackOpsColdWar"]
+    },
+    {
+      "id": "marvelrivals",
+      "name": "Marvel Rivals",
+      "genre": "Hero Shooter",
+      "yaw": 0.0175,
+      "defaultFov": 103,
+      "processes": ["Marvel-Win64-Shipping"]
+    },
+    {
+      "id": "pubg",
+      "name": "PUBG: Battlegrounds",
+      "genre": "Battle Royale",
+      "yaw": 0.002222,
+      "defaultFov": 103,
+      "processes": ["TslGame"]
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "genre": "Survival FPS",
+      "yaw": 0.1125,
+      "defaultFov": 90,
+      "processes": ["RustClient"]
+    },
+    {
+      "id": "destiny2",
+      "name": "Destiny 2",
+      "genre": "Looter Shooter",
+      "yaw": 0.0066,
+      "defaultFov": 105,
+      "processes": ["destiny2"]
+    },
+    {
+      "id": "halo",
+      "name": "Halo Infinite",
+      "genre": "Arena FPS",
+      "yaw": 0.022,
+      "defaultFov": 105,
+      "processes": ["HaloInfinite"]
+    },
+    {
+      "id": "battlefield",
+      "name": "Battlefield 2042",
+      "genre": "Large-Scale FPS",
+      "yaw": 0.002222,
+      "defaultFov": 90,
+      "processes": ["BF2042"]
+    },
+    {
+      "id": "thefinals",
+      "name": "THE FINALS",
+      "genre": "Arena FPS",
+      "yaw": 0.001,
+      "defaultFov": 100,
+      "processes": ["Discovery"]
+    },
+    {
+      "id": "deadlock",
+      "name": "Deadlock",
+      "genre": "MOBA Shooter",
+      "yaw": 0.022,
+      "defaultFov": 90,
+      "processes": ["project8"]
+    },
+    {
+      "id": "minecraft",
+      "name": "Minecraft (Java)",
+      "genre": "Sandbox",
+      "yaw": 0.15,
+      "defaultFov": 90,
+      "processes": ["javaw", "Minecraft.Windows"]
+    },
+    {
+      "id": "roblox",
+      "name": "Roblox",
+      "genre": "Platform / FPS",
+      "yaw": 0.25,
+      "defaultFov": 70,
+      "processes": ["RobloxPlayerBeta", "RobloxStudioBeta"]
+    },
+    {
+      "id": "gtav",
+      "name": "Grand Theft Auto V",
+      "genre": "Open World",
+      "yaw": 0.022,
+      "defaultFov": 85,
+      "processes": ["GTA5", "FiveM_GTAProcess"]
+    },
+    {
+      "id": "helldivers2",
+      "name": "Helldivers 2",
+      "genre": "Co-op Shooter",
+      "yaw": 0.022,
+      "defaultFov": 90,
+      "processes": ["helldivers2"]
+    },
+    {
+      "id": "rocketleague",
+      "name": "Rocket League",
+      "genre": "Vehicular Sports",
+      "yaw": 0.022,
+      "defaultFov": 110,
+      "processes": ["RocketLeague"]
+    },
+    {
+      "id": "league",
+      "name": "League of Legends",
+      "genre": "MOBA",
+      "yaw": 0.022,
+      "defaultFov": 90,
+      "processes": ["League of Legends"]
+    },
+    {
+      "id": "eldenring",
+      "name": "Elden Ring",
+      "genre": "Action RPG",
+      "yaw": 0.022,
+      "defaultFov": 80,
+      "processes": ["eldenring"]
+    }
+  ]
+}
