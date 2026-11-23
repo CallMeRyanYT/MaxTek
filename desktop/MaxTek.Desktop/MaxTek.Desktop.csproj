@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>MaxTek</AssemblyName>
+    <RootNamespace>MaxTek.Desktop</RootNamespace>
+    <ApplicationIcon>Assets\maxtek.ico</ApplicationIcon>
+    <Product>MaxTek // Gaming Hub</Product>
+    <Company>MaxTek</Company>
+    <Version>2.0.0</Version>
+    <Description>Local Windows Gaming Hub, Match &amp; K/D Tracker, Aim &amp; Speed Lab, Sensitivity Converter, and Game Utilities</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\maxtek.ico" LogicalName="MaxTek.Desktop.maxtek.ico" />
+    <EmbeddedResource Include="..\..\config\default.json" LogicalName="assets/config/default.json" />
+    <EmbeddedResource Include="..\..\config\games.json" LogicalName="assets/config/games.json" />
+    <EmbeddedResource Include="..\..\public\index.html" LogicalName="assets/public/index.html" />
+    <EmbeddedResource Include="..\..\public\styles\main.css" LogicalName="assets/public/styles/main.css" />
+    <EmbeddedResource Include="..\..\public\js\api.js" LogicalName="assets/public/js/api.js" />
+    <EmbeddedResource Include="..\..\public\js\matches-view.js" LogicalName="assets/public/js/matches-view.js" />
+    <EmbeddedResource Include="..\..\public\js\hardware-view.js" LogicalName="assets/public/js/hardware-view.js" />
+    <EmbeddedResource Include="..\..\public\js\aim-lab-view.js" LogicalName="assets/public/js/aim-lab-view.js" />
+    <EmbeddedResource Include="..\..\public\js\sens-view.js" LogicalName="assets/public/js/sens-view.js" />
+    <EmbeddedResource Include="..\..\public\js\network-view.js" LogicalName="assets/public/js/network-view.js" />
+    <EmbeddedResource Include="..\..\public\js\app.js" LogicalName="assets/public/js/app.js" />
+  </ItemGroup>
+
+</Project>
