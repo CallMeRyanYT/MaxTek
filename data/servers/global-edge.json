@@ -1,0 +1,22 @@
+{
+  "region": "global",
+  "label": "Global Anycast Edge Probes",
+  "revision": 1,
+  "updatedAt": "2026-02-01T17:32:51Z",
+  "endpoints": [
+    {
+      "id": "quad9-edge",
+      "city": "Global DNS",
+      "host": "9.9.9.9",
+      "port": 443,
+      "provider": "Quad9",
+      "baselineMs": 19.0,
+      "lastMeasuredMs": 18.3,
+      "avgMeasuredMs": 18.3,
+      "recentSamplesMs": [
+        18.3
+      ],
+      "checkedAt": "2026-02-01T17:32:51Z"
+    }
+  ]
+}
