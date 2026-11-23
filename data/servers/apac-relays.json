@@ -1,8 +1,8 @@
 {
   "region": "apac",
   "label": "APAC Gaming Relays",
-  "revision": 3,
-  "updatedAt": "2026-02-04T16:02:35Z",
+  "revision": 4,
+  "updatedAt": "2026-02-04T18:27:55Z",
   "endpoints": [
     {
       "id": "ap-icn",
@@ -45,6 +45,20 @@
         37.9
       ],
       "checkedAt": "2026-02-04T16:02:35Z"
+    },
+    {
+      "id": "ap-syd",
+      "city": "Sydney",
+      "host": "syd.edge.net",
+      "port": 443,
+      "provider": "OCE Edge",
+      "baselineMs": 44.0,
+      "lastMeasuredMs": 42.5,
+      "avgMeasuredMs": 42.5,
+      "recentSamplesMs": [
+        42.5
+      ],
+      "checkedAt": "2026-02-04T18:27:55Z"
     }
   ]
 }
