@@ -1,0 +1,30 @@
+{
+  "gameId": "overwatch2",
+  "name": "Overwatch 2",
+  "engine": "Overwatch Engine",
+  "yaw": 0.0066,
+  "defaultFov": 103,
+  "revision": 1,
+  "updatedAt": "2026-02-05T09:27:52Z",
+  "sensitivityTable": [
+    {
+      "key": "1600dpi-21.3cm",
+      "dpi": 1600,
+      "sensitivity": 4.0653,
+      "edpi": 6504.5,
+      "cmPer360": 21.3,
+      "inchesPer360": 8.39,
+      "style": "High Tracking",
+      "verifiedAt": "2026-02-05T09:27:52Z"
+    }
+  ],
+  "recommendedProfiles": [
+    {
+      "label": "Tactical Low",
+      "dpi": 800,
+      "sensitivity": 4.3623,
+      "edpi": 3489.8,
+      "cmPer360": 39.7
+    }
+  ]
+}
