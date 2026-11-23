@@ -1,8 +1,8 @@
 {
   "region": "eu",
   "label": "Europe Gaming Relays",
-  "revision": 2,
-  "updatedAt": "2026-02-04T11:59:34Z",
+  "revision": 3,
+  "updatedAt": "2026-02-04T15:35:25Z",
   "endpoints": [
     {
       "id": "eu-sto",
@@ -31,6 +31,20 @@
         26.7
       ],
       "checkedAt": "2026-02-04T11:59:34Z"
+    },
+    {
+      "id": "eu-lon",
+      "city": "London",
+      "host": "lon.cloudflare.net",
+      "port": 443,
+      "provider": "LINX Edge",
+      "baselineMs": 24.0,
+      "lastMeasuredMs": 25.5,
+      "avgMeasuredMs": 25.5,
+      "recentSamplesMs": [
+        25.5
+      ],
+      "checkedAt": "2026-02-04T15:35:25Z"
     }
   ]
 }
