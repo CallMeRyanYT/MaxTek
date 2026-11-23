@@ -1,0 +1,30 @@
+{
+  "gameId": "marvelrivals",
+  "name": "Marvel Rivals",
+  "engine": "Unreal Engine 5",
+  "yaw": 0.0175,
+  "defaultFov": 103,
+  "revision": 1,
+  "updatedAt": "2026-02-04T11:08:43Z",
+  "sensitivityTable": [
+    {
+      "key": "800dpi-37.5cm",
+      "dpi": 800,
+      "sensitivity": 1.7417,
+      "edpi": 1393.4,
+      "cmPer360": 37.5,
+      "inchesPer360": 14.76,
+      "style": "Hybrid All-Rounder",
+      "verifiedAt": "2026-02-04T11:08:43Z"
+    }
+  ],
+  "recommendedProfiles": [
+    {
+      "label": "Tactical Low",
+      "dpi": 800,
+      "sensitivity": 1.7009,
+      "edpi": 1360.7,
+      "cmPer360": 38.4
+    }
+  ]
+}
