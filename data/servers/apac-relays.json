@@ -1,8 +1,8 @@
 {
   "region": "apac",
   "label": "APAC Gaming Relays",
-  "revision": 1,
-  "updatedAt": "2026-02-04T11:28:56Z",
+  "revision": 2,
+  "updatedAt": "2026-02-04T14:09:54Z",
   "endpoints": [
     {
       "id": "ap-icn",
@@ -17,6 +17,20 @@
         29.4
       ],
       "checkedAt": "2026-02-04T11:28:56Z"
+    },
+    {
+      "id": "ap-tyo",
+      "city": "Tokyo",
+      "host": "tyo.edge.net",
+      "port": 443,
+      "provider": "JP-IX Core",
+      "baselineMs": 32.0,
+      "lastMeasuredMs": 32.5,
+      "avgMeasuredMs": 32.5,
+      "recentSamplesMs": [
+        32.5
+      ],
+      "checkedAt": "2026-02-04T14:09:54Z"
     }
   ]
 }
