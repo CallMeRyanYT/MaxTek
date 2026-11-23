@@ -1,0 +1,30 @@
+{
+  "gameId": "valorant",
+  "name": "Valorant",
+  "engine": "Unreal Engine 4",
+  "yaw": 0.07,
+  "defaultFov": 103,
+  "revision": 1,
+  "updatedAt": "2026-02-04T12:29:23Z",
+  "sensitivityTable": [
+    {
+      "key": "1600dpi-28.0cm",
+      "dpi": 1600,
+      "sensitivity": 0.2916,
+      "edpi": 466.6,
+      "cmPer360": 28.0,
+      "inchesPer360": 11.02,
+      "style": "Hybrid All-Rounder",
+      "verifiedAt": "2026-02-04T12:29:23Z"
+    }
+  ],
+  "recommendedProfiles": [
+    {
+      "label": "Tactical Low",
+      "dpi": 800,
+      "sensitivity": 0.3013,
+      "edpi": 241.0,
+      "cmPer360": 54.2
+    }
+  ]
+}
