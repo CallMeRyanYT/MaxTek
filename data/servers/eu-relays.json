@@ -1,8 +1,8 @@
 {
   "region": "eu",
   "label": "Europe Gaming Relays",
-  "revision": 5,
-  "updatedAt": "2026-02-06T12:00:40Z",
+  "revision": 6,
+  "updatedAt": "2026-02-06T14:58:40Z",
   "endpoints": [
     {
       "id": "eu-sto",
@@ -73,6 +73,20 @@
         17.5
       ],
       "checkedAt": "2026-02-06T12:00:40Z"
+    },
+    {
+      "id": "eu-ams",
+      "city": "Amsterdam",
+      "host": "ams.cloudflare.net",
+      "port": 443,
+      "provider": "AMS-IX Edge",
+      "baselineMs": 21.0,
+      "lastMeasuredMs": 20.0,
+      "avgMeasuredMs": 20.0,
+      "recentSamplesMs": [
+        20.0
+      ],
+      "checkedAt": "2026-02-06T14:58:40Z"
     }
   ]
 }
