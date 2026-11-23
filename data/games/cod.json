@@ -1,0 +1,30 @@
+{
+  "gameId": "cod",
+  "name": "Call of Duty",
+  "engine": "IW Engine",
+  "yaw": 0.0066,
+  "defaultFov": 120,
+  "revision": 1,
+  "updatedAt": "2026-02-04T16:00:29Z",
+  "sensitivityTable": [
+    {
+      "key": "400dpi-39.2cm",
+      "dpi": 400,
+      "sensitivity": 8.8358,
+      "edpi": 3534.3,
+      "cmPer360": 39.2,
+      "inchesPer360": 15.43,
+      "style": "Tactical Competitive",
+      "verifiedAt": "2026-02-04T16:00:29Z"
+    }
+  ],
+  "recommendedProfiles": [
+    {
+      "label": "Tactical Low",
+      "dpi": 800,
+      "sensitivity": 4.5099,
+      "edpi": 3607.9,
+      "cmPer360": 38.4
+    }
+  ]
+}
