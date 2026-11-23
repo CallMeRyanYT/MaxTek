@@ -1,0 +1,29 @@
+# Dependencies & runtime artifacts
+node_modules/
+npm-debug.log*
+*.log
+
+# Local temporary & environment files
+.env
+.env.local
+.DS_Store
+Thumbs.db
+tmp/
+*.tmp
+
+# Local runtime user data & overrides (tracked preset catalogs in data/{games,crosshairs,drills,servers} stay included)
+data/matches.json
+data/aim-bests.json
+data/sensitivity.json
+data/crosshairs.json
+data/vault/
+config/local.json
+
+# Test scratch directories
+.test-tmp/
+
+# Desktop build outputs & compiled binaries
+dist/
+desktop/**/bin/
+desktop/**/obj/
+*.exe

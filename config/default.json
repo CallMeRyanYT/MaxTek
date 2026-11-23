@@ -1,0 +1,27 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 7777
+  },
+  "telemetry": {
+    "pollIntervalMs": 2000,
+    "historyLimit": 120,
+    "gpuProbeEnabled": true
+  },
+  "network": {
+    "timeoutMs": 1500,
+    "targets": [
+      { "id": "cloudflare", "name": "Cloudflare Anycast", "host": "1.1.1.1", "port": 443, "region": "Global Edge" },
+      { "id": "google", "name": "Google Gaming Edge", "host": "8.8.8.8", "port": 443, "region": "Global Edge" },
+      { "id": "quad9", "name": "Quad9 DNS Edge", "host": "9.9.9.9", "port": 443, "region": "Global Edge" },
+      { "id": "steam", "name": "Steam Storefront", "host": "store.steampowered.com", "port": 443, "region": "Valve CDN" }
+    ]
+  },
+  "storage": {
+    "dataDir": "data",
+    "vaultDir": "data/vault"
+  },
+  "updates": {
+    "releaseRepo": ""
+  }
+}
