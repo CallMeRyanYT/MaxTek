@@ -1,0 +1,22 @@
+{
+  "region": "na",
+  "label": "North America Gaming Relays",
+  "revision": 1,
+  "updatedAt": "2026-02-04T07:22:13Z",
+  "endpoints": [
+    {
+      "id": "na-dfw",
+      "city": "Dallas",
+      "host": "dfw.edge.net",
+      "port": 443,
+      "provider": "US-South",
+      "baselineMs": 34.0,
+      "lastMeasuredMs": 33.3,
+      "avgMeasuredMs": 33.3,
+      "recentSamplesMs": [
+        33.3
+      ],
+      "checkedAt": "2026-02-04T07:22:13Z"
+    }
+  ]
+}
