@@ -1,0 +1,22 @@
+{
+  "region": "eu",
+  "label": "Europe Gaming Relays",
+  "revision": 1,
+  "updatedAt": "2026-02-04T09:21:50Z",
+  "endpoints": [
+    {
+      "id": "eu-sto",
+      "city": "Stockholm",
+      "host": "sto.valve.net",
+      "port": 443,
+      "provider": "Nordic Relay",
+      "baselineMs": 31.0,
+      "lastMeasuredMs": 29.1,
+      "avgMeasuredMs": 29.1,
+      "recentSamplesMs": [
+        29.1
+      ],
+      "checkedAt": "2026-02-04T09:21:50Z"
+    }
+  ]
+}
