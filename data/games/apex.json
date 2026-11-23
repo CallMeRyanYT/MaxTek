@@ -1,0 +1,30 @@
+{
+  "gameId": "apex",
+  "name": "Apex Legends",
+  "engine": "Source",
+  "yaw": 0.022,
+  "defaultFov": 110,
+  "revision": 1,
+  "updatedAt": "2026-02-05T17:57:25Z",
+  "sensitivityTable": [
+    {
+      "key": "3200dpi-39.9cm",
+      "dpi": 3200,
+      "sensitivity": 0.3255,
+      "edpi": 1041.6,
+      "cmPer360": 39.9,
+      "inchesPer360": 15.71,
+      "style": "Tactical Competitive",
+      "verifiedAt": "2026-02-05T17:57:25Z"
+    }
+  ],
+  "recommendedProfiles": [
+    {
+      "label": "Tactical Low",
+      "dpi": 800,
+      "sensitivity": 1.2459,
+      "edpi": 996.7,
+      "cmPer360": 41.7
+    }
+  ]
+}
