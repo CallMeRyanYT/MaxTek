@@ -1,8 +1,8 @@
 {
   "region": "eu",
   "label": "Europe Gaming Relays",
-  "revision": 3,
-  "updatedAt": "2026-02-04T15:35:25Z",
+  "revision": 4,
+  "updatedAt": "2026-02-06T08:38:09Z",
   "endpoints": [
     {
       "id": "eu-sto",
@@ -45,6 +45,20 @@
         25.5
       ],
       "checkedAt": "2026-02-04T15:35:25Z"
+    },
+    {
+      "id": "eu-waw",
+      "city": "Warsaw",
+      "host": "waw.edge.net",
+      "port": 443,
+      "provider": "Central EU",
+      "baselineMs": 27.0,
+      "lastMeasuredMs": 26.9,
+      "avgMeasuredMs": 26.9,
+      "recentSamplesMs": [
+        26.9
+      ],
+      "checkedAt": "2026-02-06T08:38:09Z"
     }
   ]
 }
