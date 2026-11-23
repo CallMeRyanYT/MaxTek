@@ -1,8 +1,8 @@
 {
   "region": "na",
   "label": "North America Gaming Relays",
-  "revision": 4,
-  "updatedAt": "2026-02-04T13:55:33Z",
+  "revision": 5,
+  "updatedAt": "2026-02-04T15:11:32Z",
   "endpoints": [
     {
       "id": "na-dfw",
@@ -59,6 +59,20 @@
         46.5
       ],
       "checkedAt": "2026-02-04T13:55:33Z"
+    },
+    {
+      "id": "na-iad",
+      "city": "Ashburn",
+      "host": "iad.cloudflare.net",
+      "port": 443,
+      "provider": "US-East Core",
+      "baselineMs": 22.0,
+      "lastMeasuredMs": 20.8,
+      "avgMeasuredMs": 20.8,
+      "recentSamplesMs": [
+        20.8
+      ],
+      "checkedAt": "2026-02-04T15:11:32Z"
     }
   ]
 }
