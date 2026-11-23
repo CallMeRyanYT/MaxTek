@@ -1,0 +1,22 @@
+{
+  "region": "apac",
+  "label": "APAC Gaming Relays",
+  "revision": 1,
+  "updatedAt": "2026-02-04T11:28:56Z",
+  "endpoints": [
+    {
+      "id": "ap-icn",
+      "city": "Seoul",
+      "host": "icn.edge.net",
+      "port": 443,
+      "provider": "KR Relay",
+      "baselineMs": 29.0,
+      "lastMeasuredMs": 29.4,
+      "avgMeasuredMs": 29.4,
+      "recentSamplesMs": [
+        29.4
+      ],
+      "checkedAt": "2026-02-04T11:28:56Z"
+    }
+  ]
+}
