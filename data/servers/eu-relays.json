@@ -1,8 +1,8 @@
 {
   "region": "eu",
   "label": "Europe Gaming Relays",
-  "revision": 4,
-  "updatedAt": "2026-02-06T08:38:09Z",
+  "revision": 5,
+  "updatedAt": "2026-02-06T12:00:40Z",
   "endpoints": [
     {
       "id": "eu-sto",
@@ -59,6 +59,20 @@
         26.9
       ],
       "checkedAt": "2026-02-06T08:38:09Z"
+    },
+    {
+      "id": "eu-fra",
+      "city": "Frankfurt",
+      "host": "fra.valve.net",
+      "port": 443,
+      "provider": "DE-CIX Edge",
+      "baselineMs": 18.0,
+      "lastMeasuredMs": 17.5,
+      "avgMeasuredMs": 17.5,
+      "recentSamplesMs": [
+        17.5
+      ],
+      "checkedAt": "2026-02-06T12:00:40Z"
     }
   ]
 }
