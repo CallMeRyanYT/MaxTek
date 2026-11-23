@@ -1,0 +1,30 @@
+{
+  "gameId": "r6siege",
+  "name": "Rainbow Six Siege",
+  "engine": "AnvilNext",
+  "yaw": 0.005729578,
+  "defaultFov": 90,
+  "revision": 1,
+  "updatedAt": "2026-02-05T08:34:38Z",
+  "sensitivityTable": [
+    {
+      "key": "1600dpi-38.7cm",
+      "dpi": 1600,
+      "sensitivity": 2.5774,
+      "edpi": 4123.8,
+      "cmPer360": 38.7,
+      "inchesPer360": 15.24,
+      "style": "Tactical Competitive",
+      "verifiedAt": "2026-02-05T08:34:38Z"
+    }
+  ],
+  "recommendedProfiles": [
+    {
+      "label": "Tactical Low",
+      "dpi": 800,
+      "sensitivity": 3.8887,
+      "edpi": 3111.0,
+      "cmPer360": 51.3
+    }
+  ]
+}
