@@ -1,0 +1,30 @@
+{
+  "gameId": "pubg",
+  "name": "PUBG: Battlegrounds",
+  "engine": "Unreal Engine 4",
+  "yaw": 0.002222,
+  "defaultFov": 103,
+  "revision": 1,
+  "updatedAt": "2026-02-05T13:47:34Z",
+  "sensitivityTable": [
+    {
+      "key": "800dpi-50.0cm",
+      "dpi": 800,
+      "sensitivity": 10.288,
+      "edpi": 8230.4,
+      "cmPer360": 50.0,
+      "inchesPer360": 19.69,
+      "style": "Tactical Competitive",
+      "verifiedAt": "2026-02-05T13:47:34Z"
+    }
+  ],
+  "recommendedProfiles": [
+    {
+      "label": "Tactical Low",
+      "dpi": 800,
+      "sensitivity": 10.3501,
+      "edpi": 8280.1,
+      "cmPer360": 49.7
+    }
+  ]
+}
