@@ -1,0 +1,30 @@
+{
+  "gameId": "deadlock",
+  "name": "Deadlock",
+  "engine": "Source 2",
+  "yaw": 0.022,
+  "defaultFov": 90,
+  "revision": 1,
+  "updatedAt": "2026-02-07T19:03:17Z",
+  "sensitivityTable": [
+    {
+      "key": "1600dpi-45.8cm",
+      "dpi": 1600,
+      "sensitivity": 0.5672,
+      "edpi": 907.5,
+      "cmPer360": 45.8,
+      "inchesPer360": 18.03,
+      "style": "Tactical Competitive",
+      "verifiedAt": "2026-02-07T19:03:17Z"
+    }
+  ],
+  "recommendedProfiles": [
+    {
+      "label": "Tactical Low",
+      "dpi": 800,
+      "sensitivity": 1.237,
+      "edpi": 989.6,
+      "cmPer360": 42.0
+    }
+  ]
+}
