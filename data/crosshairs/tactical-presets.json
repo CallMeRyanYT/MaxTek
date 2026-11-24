@@ -1,7 +1,7 @@
 {
   "pack": "Tactical FPS Crosshairs",
-  "revision": 8,
-  "updatedAt": "2026-02-18T14:09:32Z",
+  "revision": 9,
+  "updatedAt": "2026-02-19T14:01:51Z",
   "presets": [
     {
       "id": "emerald-anchor",
@@ -38,9 +38,9 @@
       "gap": 3,
       "centerDot": false,
       "outline": true,
-      "opacity": 0.92,
-      "cs2Console": "cl_crosshairsize 5; cl_crosshairthickness 2; cl_crosshairgap 0; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 0; cl_crosshaircolor_g 245; cl_crosshaircolor_b 212; cl_crosshairalpha 235",
-      "updatedAt": "2026-02-04T16:43:24Z"
+      "opacity": 0.9,
+      "cs2Console": "cl_crosshairsize 5; cl_crosshairthickness 2; cl_crosshairgap 0; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 0; cl_crosshaircolor_g 245; cl_crosshaircolor_b 212; cl_crosshairalpha 230",
+      "updatedAt": "2026-02-19T14:01:51Z"
     },
     {
       "id": "ice-white-micro",
