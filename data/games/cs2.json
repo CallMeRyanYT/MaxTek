@@ -1,0 +1,30 @@
+{
+  "gameId": "cs2",
+  "name": "Counter-Strike 2",
+  "engine": "Source 2",
+  "yaw": 0.022,
+  "defaultFov": 90,
+  "revision": 1,
+  "updatedAt": "2026-02-10T12:30:30Z",
+  "sensitivityTable": [
+    {
+      "key": "1200dpi-45.8cm",
+      "dpi": 1200,
+      "sensitivity": 0.7563,
+      "edpi": 907.6,
+      "cmPer360": 45.8,
+      "inchesPer360": 18.03,
+      "style": "Tactical Competitive",
+      "verifiedAt": "2026-02-10T12:30:30Z"
+    }
+  ],
+  "recommendedProfiles": [
+    {
+      "label": "Tactical Low",
+      "dpi": 800,
+      "sensitivity": 0.9953,
+      "edpi": 796.2,
+      "cmPer360": 52.2
+    }
+  ]
+}
