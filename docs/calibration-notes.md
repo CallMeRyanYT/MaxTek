@@ -38,3 +38,4 @@ Incremental preset verification and calibration summary.
 - `2026-02-17 12:53:31` **[sensitivity]** — Verified yaw-normalized cm/360 conversions across tactical and tracking FPS presets.
 - `2026-02-17 16:14:24` **[crosshair]** — Reviewed gap, thickness, and outline legibility across bright and shadowed arenas.
 - `2026-02-17 17:02:03` **[sensitivity]** — Verified yaw-normalized cm/360 conversions across tactical and tracking FPS presets.
+- `2026-02-18 15:52:41` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
