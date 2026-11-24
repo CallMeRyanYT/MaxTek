@@ -4,8 +4,8 @@
   "engine": "Unreal Engine 5",
   "yaw": 0.0175,
   "defaultFov": 103,
-  "revision": 4,
-  "updatedAt": "2026-02-06T15:28:30Z",
+  "revision": 5,
+  "updatedAt": "2026-02-08T13:10:19Z",
   "sensitivityTable": [
     {
       "key": "400dpi-39.5cm",
@@ -26,6 +26,16 @@
       "inchesPer360": 14.53,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-02-04T12:33:21Z"
+    },
+    {
+      "key": "800dpi-41.8cm",
+      "dpi": 800,
+      "sensitivity": 1.5625,
+      "edpi": 1250.0,
+      "cmPer360": 41.8,
+      "inchesPer360": 16.46,
+      "style": "Tactical Competitive",
+      "verifiedAt": "2026-02-08T13:10:19Z"
     },
     {
       "key": "800dpi-37.5cm",
