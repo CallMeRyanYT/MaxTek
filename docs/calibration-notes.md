@@ -60,3 +60,4 @@ Incremental preset verification and calibration summary.
 - `2026-03-05 15:30:30` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
 - `2026-03-05 16:56:13` **[crosshair]** — Reviewed gap, thickness, and outline legibility across bright and shadowed arenas.
 - `2026-03-05 19:41:08` **[crosshair]** — Reviewed gap, thickness, and outline legibility across bright and shadowed arenas.
+- `2026-03-06 14:02:47` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
