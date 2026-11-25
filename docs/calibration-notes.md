@@ -61,3 +61,4 @@ Incremental preset verification and calibration summary.
 - `2026-03-05 16:56:13` **[crosshair]** — Reviewed gap, thickness, and outline legibility across bright and shadowed arenas.
 - `2026-03-05 19:41:08` **[crosshair]** — Reviewed gap, thickness, and outline legibility across bright and shadowed arenas.
 - `2026-03-06 14:02:47` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
+- `2026-03-06 14:15:07` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
