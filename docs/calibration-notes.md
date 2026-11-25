@@ -54,3 +54,4 @@ Incremental preset verification and calibration summary.
 - `2026-02-23 18:02:33` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
 - `2026-02-28 16:34:11` **[sensitivity]** — Verified yaw-normalized cm/360 conversions across tactical and tracking FPS presets.
 - `2026-02-28 17:34:54` **[crosshair]** — Reviewed gap, thickness, and outline legibility across bright and shadowed arenas.
+- `2026-02-28 18:32:11` **[sensitivity]** — Verified yaw-normalized cm/360 conversions across tactical and tracking FPS presets.
