@@ -52,3 +52,4 @@ Incremental preset verification and calibration summary.
 - `2026-02-23 13:21:45` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
 - `2026-02-23 16:48:14` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
 - `2026-02-23 18:02:33` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
+- `2026-02-28 16:34:11` **[sensitivity]** — Verified yaw-normalized cm/360 conversions across tactical and tracking FPS presets.
