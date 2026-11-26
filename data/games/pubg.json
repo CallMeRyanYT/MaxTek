@@ -4,8 +4,8 @@
   "engine": "Unreal Engine 4",
   "yaw": 0.002222,
   "defaultFov": 103,
-  "revision": 12,
-  "updatedAt": "2026-03-16T08:32:39Z",
+  "revision": 13,
+  "updatedAt": "2026-03-16T08:43:03Z",
   "sensitivityTable": [
     {
       "key": "400dpi-49.6cm",
@@ -86,6 +86,16 @@
       "inchesPer360": 20.75,
       "style": "Tactical Competitive",
       "verifiedAt": "2026-03-08T15:27:39Z"
+    },
+    {
+      "key": "800dpi-50.8cm",
+      "dpi": 800,
+      "sensitivity": 10.126,
+      "edpi": 8100.8,
+      "cmPer360": 50.8,
+      "inchesPer360": 20.0,
+      "style": "Tactical Competitive",
+      "verifiedAt": "2026-03-16T08:43:03Z"
     },
     {
       "key": "800dpi-50.0cm",
