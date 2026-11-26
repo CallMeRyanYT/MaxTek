@@ -1,8 +1,8 @@
 {
   "region": "apac",
   "label": "APAC Gaming Relays",
-  "revision": 24,
-  "updatedAt": "2026-03-06T19:27:32Z",
+  "revision": 25,
+  "updatedAt": "2026-03-14T09:36:18Z",
   "endpoints": [
     {
       "id": "ap-icn",
@@ -53,7 +53,7 @@
       "port": 443,
       "provider": "SEA Relay",
       "baselineMs": 38.0,
-      "lastMeasuredMs": 36.3,
+      "lastMeasuredMs": 37.8,
       "avgMeasuredMs": 37.3,
       "recentSamplesMs": [
         37.9,
@@ -61,9 +61,10 @@
         40.0,
         37.9,
         35.7,
-        36.3
+        36.3,
+        37.8
       ],
-      "checkedAt": "2026-02-22T17:44:30Z"
+      "checkedAt": "2026-03-14T09:36:18Z"
     },
     {
       "id": "ap-syd",
