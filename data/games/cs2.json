@@ -4,9 +4,19 @@
   "engine": "Source 2",
   "yaw": 0.022,
   "defaultFov": 90,
-  "revision": 7,
-  "updatedAt": "2026-03-20T13:12:50Z",
+  "revision": 8,
+  "updatedAt": "2026-03-25T08:33:15Z",
   "sensitivityTable": [
+    {
+      "key": "400dpi-53.4cm",
+      "dpi": 400,
+      "sensitivity": 1.9459,
+      "edpi": 778.4,
+      "cmPer360": 53.4,
+      "inchesPer360": 21.02,
+      "style": "Tactical Competitive",
+      "verifiedAt": "2026-03-25T08:33:15Z"
+    },
     {
       "key": "400dpi-47.2cm",
       "dpi": 400,
