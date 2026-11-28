@@ -1,20 +1,20 @@
 {
   "pack": "Tournament Baseline Presets",
-  "revision": 34,
-  "updatedAt": "2026-04-16T14:24:51Z",
+  "revision": 36,
+  "updatedAt": "2026-04-17T10:56:46Z",
   "presets": [
     {
       "id": "lan-static-green",
       "name": "LAN Static Green",
       "color": "#00ff66",
       "length": 5,
-      "thickness": 1,
+      "thickness": 2,
       "gap": 2,
       "centerDot": false,
       "outline": true,
       "opacity": 0.96,
-      "cs2Console": "cl_crosshairsize 5; cl_crosshairthickness 1; cl_crosshairgap -1; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 0; cl_crosshaircolor_g 255; cl_crosshaircolor_b 102; cl_crosshairalpha 245",
-      "updatedAt": "2026-04-16T14:24:51Z"
+      "cs2Console": "cl_crosshairsize 5; cl_crosshairthickness 2; cl_crosshairgap -1; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 0; cl_crosshaircolor_g 255; cl_crosshaircolor_b 102; cl_crosshairalpha 245",
+      "updatedAt": "2026-04-17T10:36:51Z"
     },
     {
       "id": "lan-static-yellow",
@@ -35,12 +35,12 @@
       "color": "#ff3b5c",
       "length": 4,
       "thickness": 2.5,
-      "gap": 0,
+      "gap": 4,
       "centerDot": true,
       "outline": true,
       "opacity": 0.92,
-      "cs2Console": "cl_crosshairsize 4; cl_crosshairthickness 2.5; cl_crosshairgap -3; cl_crosshairdot 1; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 255; cl_crosshaircolor_g 59; cl_crosshaircolor_b 92; cl_crosshairalpha 235",
-      "updatedAt": "2026-04-09T09:03:09Z"
+      "cs2Console": "cl_crosshairsize 4; cl_crosshairthickness 2.5; cl_crosshairgap 1; cl_crosshairdot 1; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 255; cl_crosshaircolor_g 59; cl_crosshaircolor_b 92; cl_crosshairalpha 235",
+      "updatedAt": "2026-04-17T10:56:46Z"
     }
   ]
 }
