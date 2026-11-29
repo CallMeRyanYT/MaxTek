@@ -4,7 +4,6 @@ Incremental preset verification and calibration summary.
 
 ## Recent Calibration Updates
 
-- `2026-03-19 19:02:07` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
 - `2026-03-20 20:19:46` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
 - `2026-03-21 18:03:08` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
 - `2026-03-23 12:58:31` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
@@ -64,3 +63,4 @@ Incremental preset verification and calibration summary.
 - `2026-04-23 15:34:23` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
 - `2026-04-23 15:46:07` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
 - `2026-04-23 18:35:27` **[crosshair]** — Reviewed gap, thickness, and outline legibility across bright and shadowed arenas.
+- `2026-04-23 18:53:57` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
