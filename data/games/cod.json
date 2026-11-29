@@ -4,8 +4,8 @@
   "engine": "IW Engine",
   "yaw": 0.0066,
   "defaultFov": 120,
-  "revision": 20,
-  "updatedAt": "2026-04-03T13:34:25Z",
+  "revision": 21,
+  "updatedAt": "2026-04-17T17:32:47Z",
   "sensitivityTable": [
     {
       "key": "400dpi-42.0cm",
@@ -206,6 +206,16 @@
       "inchesPer360": 8.98,
       "style": "High Tracking",
       "verifiedAt": "2026-03-28T19:23:34Z"
+    },
+    {
+      "key": "1600dpi-22.3cm",
+      "dpi": 1600,
+      "sensitivity": 3.883,
+      "edpi": 6212.8,
+      "cmPer360": 22.3,
+      "inchesPer360": 8.78,
+      "style": "High Tracking",
+      "verifiedAt": "2026-04-17T17:32:47Z"
     }
   ],
   "recommendedProfiles": [
