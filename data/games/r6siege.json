@@ -4,8 +4,8 @@
   "engine": "AnvilNext",
   "yaw": 0.005729578,
   "defaultFov": 90,
-  "revision": 18,
-  "updatedAt": "2026-04-17T14:24:13Z",
+  "revision": 19,
+  "updatedAt": "2026-04-18T07:58:58Z",
   "sensitivityTable": [
     {
       "key": "400dpi-55.5cm",
@@ -146,6 +146,16 @@
       "inchesPer360": 14.72,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-04-17T08:45:31Z"
+    },
+    {
+      "key": "800dpi-34.6cm",
+      "dpi": 800,
+      "sensitivity": 5.7656,
+      "edpi": 4612.5,
+      "cmPer360": 34.6,
+      "inchesPer360": 13.62,
+      "style": "Hybrid All-Rounder",
+      "verifiedAt": "2026-04-18T07:58:58Z"
     },
     {
       "key": "1600dpi-43.9cm",
