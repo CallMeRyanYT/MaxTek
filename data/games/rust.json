@@ -4,8 +4,8 @@
   "engine": "Unity",
   "yaw": 0.1125,
   "defaultFov": 90,
-  "revision": 25,
-  "updatedAt": "2026-05-08T18:44:24Z",
+  "revision": 26,
+  "updatedAt": "2026-05-21T14:33:33Z",
   "sensitivityTable": [
     {
       "key": "400dpi-51.6cm",
@@ -76,6 +76,16 @@
       "inchesPer360": 12.99,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-02-17T08:33:07Z"
+    },
+    {
+      "key": "400dpi-32.5cm",
+      "dpi": 400,
+      "sensitivity": 0.6252,
+      "edpi": 250.1,
+      "cmPer360": 32.5,
+      "inchesPer360": 12.8,
+      "style": "Hybrid All-Rounder",
+      "verifiedAt": "2026-05-21T14:33:33Z"
     },
     {
       "key": "400dpi-28.4cm",
