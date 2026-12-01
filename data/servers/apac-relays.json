@@ -1,8 +1,8 @@
 {
   "region": "apac",
   "label": "APAC Gaming Relays",
-  "revision": 75,
-  "updatedAt": "2026-05-23T16:26:01Z",
+  "revision": 77,
+  "updatedAt": "2026-05-23T17:02:49Z",
   "endpoints": [
     {
       "id": "ap-icn",
@@ -11,10 +11,9 @@
       "port": 443,
       "provider": "KR Relay",
       "baselineMs": 29.0,
-      "lastMeasuredMs": 26.6,
-      "avgMeasuredMs": 29.3,
+      "lastMeasuredMs": 27.4,
+      "avgMeasuredMs": 29.1,
       "recentSamplesMs": [
-        29.5,
         31.2,
         30.9,
         26.6,
@@ -23,9 +22,10 @@
         29.4,
         28.2,
         28.8,
-        26.6
+        26.6,
+        27.4
       ],
-      "checkedAt": "2026-05-22T11:28:00Z"
+      "checkedAt": "2026-05-23T17:02:49Z"
     },
     {
       "id": "ap-tyo",
@@ -80,10 +80,9 @@
       "port": 443,
       "provider": "OCE Edge",
       "baselineMs": 44.0,
-      "lastMeasuredMs": 41.5,
-      "avgMeasuredMs": 43.8,
+      "lastMeasuredMs": 44.3,
+      "avgMeasuredMs": 43.7,
       "recentSamplesMs": [
-        45.8,
         42.3,
         45.8,
         41.3,
@@ -92,9 +91,10 @@
         44.9,
         42.7,
         44.5,
-        41.5
+        41.5,
+        44.3
       ],
-      "checkedAt": "2026-05-17T08:59:55Z"
+      "checkedAt": "2026-05-23T16:48:24Z"
     }
   ]
 }
