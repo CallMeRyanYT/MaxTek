@@ -1,8 +1,8 @@
 {
   "region": "eu",
   "label": "Europe Gaming Relays",
-  "revision": 95,
-  "updatedAt": "2026-06-02T14:30:59Z",
+  "revision": 96,
+  "updatedAt": "2026-06-02T15:39:53Z",
   "endpoints": [
     {
       "id": "eu-sto",
@@ -34,10 +34,9 @@
       "port": 443,
       "provider": "France-IX",
       "baselineMs": 25.0,
-      "lastMeasuredMs": 27.9,
-      "avgMeasuredMs": 26.0,
+      "lastMeasuredMs": 24.3,
+      "avgMeasuredMs": 25.7,
       "recentSamplesMs": [
-        27.4,
         26.3,
         26.0,
         26.2,
@@ -46,9 +45,10 @@
         26.2,
         23.6,
         24.6,
-        27.9
+        27.9,
+        24.3
       ],
-      "checkedAt": "2026-06-01T09:02:53Z"
+      "checkedAt": "2026-06-02T15:39:53Z"
     },
     {
       "id": "eu-lon",
