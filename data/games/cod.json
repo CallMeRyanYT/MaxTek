@@ -4,8 +4,8 @@
   "engine": "IW Engine",
   "yaw": 0.0066,
   "defaultFov": 120,
-  "revision": 36,
-  "updatedAt": "2026-05-30T16:08:05Z",
+  "revision": 37,
+  "updatedAt": "2026-06-03T09:03:56Z",
   "sensitivityTable": [
     {
       "key": "400dpi-42.0cm",
@@ -296,6 +296,16 @@
       "inchesPer360": 11.65,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-02-05T08:49:21Z"
+    },
+    {
+      "key": "1600dpi-29.0cm",
+      "dpi": 1600,
+      "sensitivity": 2.9859,
+      "edpi": 4777.4,
+      "cmPer360": 29.0,
+      "inchesPer360": 11.42,
+      "style": "Hybrid All-Rounder",
+      "verifiedAt": "2026-06-03T09:03:56Z"
     },
     {
       "key": "1600dpi-28.5cm",
