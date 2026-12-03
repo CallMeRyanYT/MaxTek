@@ -1,7 +1,7 @@
 {
   "pack": "Precision Headshot Dots",
-  "revision": 64,
-  "updatedAt": "2026-06-20T17:35:39Z",
+  "revision": 65,
+  "updatedAt": "2026-06-21T13:57:48Z",
   "presets": [
     {
       "id": "magenta-pixel-dot",
@@ -47,13 +47,13 @@
       "name": "Cobalt Dot",
       "color": "#38bdf8",
       "length": 6,
-      "thickness": 2.5,
+      "thickness": 1.5,
       "gap": 5,
       "centerDot": true,
       "outline": true,
       "opacity": 0.95,
-      "cs2Console": "cl_crosshairsize 6; cl_crosshairthickness 2.5; cl_crosshairgap 2; cl_crosshairdot 1; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 56; cl_crosshaircolor_g 189; cl_crosshaircolor_b 248; cl_crosshairalpha 242",
-      "updatedAt": "2026-06-20T17:35:39Z"
+      "cs2Console": "cl_crosshairsize 6; cl_crosshairthickness 1.5; cl_crosshairgap 2; cl_crosshairdot 1; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 56; cl_crosshaircolor_g 189; cl_crosshaircolor_b 248; cl_crosshairalpha 242",
+      "updatedAt": "2026-06-21T13:57:48Z"
     }
   ]
 }
