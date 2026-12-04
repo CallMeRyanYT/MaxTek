@@ -4,8 +4,8 @@
   "engine": "IW Engine",
   "yaw": 0.0066,
   "defaultFov": 120,
-  "revision": 45,
-  "updatedAt": "2026-07-01T12:03:27Z",
+  "revision": 46,
+  "updatedAt": "2026-07-03T13:37:36Z",
   "sensitivityTable": [
     {
       "key": "400dpi-42.0cm",
@@ -46,6 +46,16 @@
       "inchesPer360": 14.29,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-03-06T10:12:23Z"
+    },
+    {
+      "key": "400dpi-35.4cm",
+      "dpi": 400,
+      "sensitivity": 9.7843,
+      "edpi": 3913.7,
+      "cmPer360": 35.4,
+      "inchesPer360": 13.94,
+      "style": "Hybrid All-Rounder",
+      "verifiedAt": "2026-07-03T13:37:36Z"
     },
     {
       "key": "400dpi-34.8cm",
@@ -356,16 +366,6 @@
       "inchesPer360": 11.65,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-02-05T08:49:21Z"
-    },
-    {
-      "key": "1600dpi-29.0cm",
-      "dpi": 1600,
-      "sensitivity": 2.9859,
-      "edpi": 4777.4,
-      "cmPer360": 29.0,
-      "inchesPer360": 11.42,
-      "style": "Hybrid All-Rounder",
-      "verifiedAt": "2026-06-03T09:03:56Z"
     }
   ],
   "recommendedProfiles": [
