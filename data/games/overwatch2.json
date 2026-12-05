@@ -4,8 +4,8 @@
   "engine": "Overwatch Engine",
   "yaw": 0.0066,
   "defaultFov": 103,
-  "revision": 47,
-  "updatedAt": "2026-07-08T08:41:44Z",
+  "revision": 48,
+  "updatedAt": "2026-07-10T08:55:28Z",
   "sensitivityTable": [
     {
       "key": "400dpi-43.5cm",
@@ -198,6 +198,16 @@
       "verifiedAt": "2026-02-20T17:45:09Z"
     },
     {
+      "key": "800dpi-35.6cm",
+      "dpi": 800,
+      "sensitivity": 4.8647,
+      "edpi": 3891.8,
+      "cmPer360": 35.6,
+      "inchesPer360": 14.02,
+      "style": "Hybrid All-Rounder",
+      "verifiedAt": "2026-07-10T08:55:28Z"
+    },
+    {
       "key": "800dpi-33.5cm",
       "dpi": 800,
       "sensitivity": 5.1696,
@@ -356,16 +366,6 @@
       "inchesPer360": 15.47,
       "style": "Tactical Competitive",
       "verifiedAt": "2026-04-19T18:26:00Z"
-    },
-    {
-      "key": "3200dpi-38.7cm",
-      "dpi": 3200,
-      "sensitivity": 1.1187,
-      "edpi": 3579.8,
-      "cmPer360": 38.7,
-      "inchesPer360": 15.24,
-      "style": "Tactical Competitive",
-      "verifiedAt": "2026-05-30T16:19:11Z"
     }
   ],
   "recommendedProfiles": [
