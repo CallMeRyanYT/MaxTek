@@ -1,20 +1,20 @@
 {
   "pack": "Tactical FPS Crosshairs",
-  "revision": 57,
-  "updatedAt": "2026-07-05T17:18:07Z",
+  "revision": 59,
+  "updatedAt": "2026-07-08T11:50:23Z",
   "presets": [
     {
       "id": "emerald-anchor",
       "name": "Emerald Anchor",
       "color": "#22c55e",
       "length": 3,
-      "thickness": 2.5,
+      "thickness": 1,
       "gap": 5,
       "centerDot": false,
       "outline": true,
       "opacity": 0.95,
-      "cs2Console": "cl_crosshairsize 3; cl_crosshairthickness 2.5; cl_crosshairgap 2; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 34; cl_crosshaircolor_g 197; cl_crosshaircolor_b 94; cl_crosshairalpha 242",
-      "updatedAt": "2026-05-30T09:13:54Z"
+      "cs2Console": "cl_crosshairsize 3; cl_crosshairthickness 1; cl_crosshairgap 2; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 34; cl_crosshaircolor_g 197; cl_crosshaircolor_b 94; cl_crosshairalpha 242",
+      "updatedAt": "2026-07-08T11:03:48Z"
     },
     {
       "id": "crimson-tight",
@@ -34,13 +34,13 @@
       "name": "Cyan Classic",
       "color": "#00f5d4",
       "length": 6,
-      "thickness": 1.5,
+      "thickness": 3,
       "gap": 1,
       "centerDot": false,
       "outline": true,
       "opacity": 0.86,
-      "cs2Console": "cl_crosshairsize 6; cl_crosshairthickness 1.5; cl_crosshairgap -2; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 0; cl_crosshaircolor_g 245; cl_crosshaircolor_b 212; cl_crosshairalpha 219",
-      "updatedAt": "2026-06-21T12:15:57Z"
+      "cs2Console": "cl_crosshairsize 6; cl_crosshairthickness 3; cl_crosshairgap -2; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 0; cl_crosshaircolor_g 245; cl_crosshaircolor_b 212; cl_crosshairalpha 219",
+      "updatedAt": "2026-07-08T11:50:23Z"
     },
     {
       "id": "ice-white-micro",
