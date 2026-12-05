@@ -1,7 +1,7 @@
 {
   "pack": "Tactical FPS Crosshairs",
-  "revision": 62,
-  "updatedAt": "2026-07-12T17:18:08Z",
+  "revision": 63,
+  "updatedAt": "2026-07-15T17:16:40Z",
   "presets": [
     {
       "id": "emerald-anchor",
@@ -20,14 +20,14 @@
       "id": "crimson-tight",
       "name": "Crimson Tight",
       "color": "#ff1744",
-      "length": 4,
+      "length": 5,
       "thickness": 3,
       "gap": 4,
       "centerDot": false,
       "outline": true,
       "opacity": 1.0,
-      "cs2Console": "cl_crosshairsize 4; cl_crosshairthickness 3; cl_crosshairgap 1; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 255; cl_crosshaircolor_g 23; cl_crosshaircolor_b 68; cl_crosshairalpha 255",
-      "updatedAt": "2026-07-12T17:18:08Z"
+      "cs2Console": "cl_crosshairsize 5; cl_crosshairthickness 3; cl_crosshairgap 1; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 255; cl_crosshaircolor_g 23; cl_crosshaircolor_b 68; cl_crosshairalpha 255",
+      "updatedAt": "2026-07-15T17:16:40Z"
     },
     {
       "id": "cyan-classic",
