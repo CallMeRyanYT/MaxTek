@@ -4,8 +4,8 @@
   "engine": "Unity",
   "yaw": 0.1125,
   "defaultFov": 90,
-  "revision": 61,
-  "updatedAt": "2026-07-28T12:28:56Z",
+  "revision": 62,
+  "updatedAt": "2026-08-05T09:05:52Z",
   "sensitivityTable": [
     {
       "key": "400dpi-51.6cm",
@@ -45,7 +45,7 @@
       "cmPer360": 48.2,
       "inchesPer360": 18.98,
       "style": "Tactical Competitive",
-      "verifiedAt": "2026-07-21T11:30:03Z"
+      "verifiedAt": "2026-08-05T09:05:52Z"
     },
     {
       "key": "400dpi-47.9cm",
