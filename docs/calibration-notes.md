@@ -4,7 +4,6 @@ Incremental preset verification and calibration summary.
 
 ## Recent Calibration Updates
 
-- `2026-07-02 15:01:42` **[sensitivity]** — Verified yaw-normalized cm/360 conversions across tactical and tracking FPS presets.
 - `2026-07-02 19:02:22` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
 - `2026-07-04 12:55:17` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
 - `2026-07-05 11:50:54` **[sensitivity]** — Verified yaw-normalized cm/360 conversions across tactical and tracking FPS presets.
@@ -64,3 +63,4 @@ Incremental preset verification and calibration summary.
 - `2026-08-02 11:05:07` **[sensitivity]** — Verified yaw-normalized cm/360 conversions across tactical and tracking FPS presets.
 - `2026-08-02 12:09:20` **[sensitivity]** — Verified yaw-normalized cm/360 conversions across tactical and tracking FPS presets.
 - `2026-08-02 12:12:42` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
+- `2026-08-02 14:01:13` **[sensitivity]** — Verified yaw-normalized cm/360 conversions across tactical and tracking FPS presets.
