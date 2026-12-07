@@ -4,8 +4,8 @@
   "engine": "AnvilNext",
   "yaw": 0.005729578,
   "defaultFov": 90,
-  "revision": 52,
-  "updatedAt": "2026-08-03T09:40:17Z",
+  "revision": 53,
+  "updatedAt": "2026-08-06T16:37:11Z",
   "sensitivityTable": [
     {
       "key": "400dpi-55.5cm",
@@ -146,6 +146,16 @@
       "inchesPer360": 13.27,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-08-03T09:40:17Z"
+    },
+    {
+      "key": "400dpi-32.2cm",
+      "dpi": 400,
+      "sensitivity": 12.3908,
+      "edpi": 4956.3,
+      "cmPer360": 32.2,
+      "inchesPer360": 12.68,
+      "style": "Hybrid All-Rounder",
+      "verifiedAt": "2026-08-06T16:37:11Z"
     },
     {
       "key": "400dpi-32.1cm",
@@ -356,16 +366,6 @@
       "inchesPer360": 21.69,
       "style": "Ultra-Low Arm Tactical",
       "verifiedAt": "2026-07-23T14:02:00Z"
-    },
-    {
-      "key": "1600dpi-54.3cm",
-      "dpi": 1600,
-      "sensitivity": 1.8369,
-      "edpi": 2939.0,
-      "cmPer360": 54.3,
-      "inchesPer360": 21.38,
-      "style": "Tactical Competitive",
-      "verifiedAt": "2026-07-29T06:16:42Z"
     }
   ],
   "recommendedProfiles": [
