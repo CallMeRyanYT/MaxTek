@@ -1,7 +1,7 @@
 {
   "pack": "Tournament Baseline Presets",
-  "revision": 84,
-  "updatedAt": "2026-07-31T12:32:52Z",
+  "revision": 85,
+  "updatedAt": "2026-08-02T10:32:19Z",
   "presets": [
     {
       "id": "lan-static-green",
@@ -38,9 +38,9 @@
       "gap": 1,
       "centerDot": true,
       "outline": true,
-      "opacity": 0.98,
-      "cs2Console": "cl_crosshairsize 3; cl_crosshairthickness 2.5; cl_crosshairgap -2; cl_crosshairdot 1; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 255; cl_crosshaircolor_g 59; cl_crosshaircolor_b 92; cl_crosshairalpha 250",
-      "updatedAt": "2026-07-31T12:32:52Z"
+      "opacity": 1.0,
+      "cs2Console": "cl_crosshairsize 3; cl_crosshairthickness 2.5; cl_crosshairgap -2; cl_crosshairdot 1; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 255; cl_crosshaircolor_g 59; cl_crosshaircolor_b 92; cl_crosshairalpha 255",
+      "updatedAt": "2026-08-02T10:32:19Z"
     }
   ]
 }
