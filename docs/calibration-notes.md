@@ -4,7 +4,6 @@ Incremental preset verification and calibration summary.
 
 ## Recent Calibration Updates
 
-- `2026-07-22 21:44:37` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
 - `2026-07-24 17:28:35` **[sensitivity]** — Verified yaw-normalized cm/360 conversions across tactical and tracking FPS presets.
 - `2026-07-25 09:51:43` **[crosshair]** — Reviewed gap, thickness, and outline legibility across bright and shadowed arenas.
 - `2026-07-25 20:27:56` **[crosshair]** — Reviewed gap, thickness, and outline legibility across bright and shadowed arenas.
@@ -64,3 +63,4 @@ Incremental preset verification and calibration summary.
 - `2026-08-12 12:06:48` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
 - `2026-08-12 19:18:52` **[crosshair]** — Reviewed gap, thickness, and outline legibility across bright and shadowed arenas.
 - `2026-08-13 10:47:51` **[sensitivity]** — Verified yaw-normalized cm/360 conversions across tactical and tracking FPS presets.
+- `2026-08-13 14:36:46` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
