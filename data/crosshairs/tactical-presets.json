@@ -1,7 +1,7 @@
 {
   "pack": "Tactical FPS Crosshairs",
-  "revision": 73,
-  "updatedAt": "2026-08-09T09:37:41Z",
+  "revision": 75,
+  "updatedAt": "2026-08-11T13:11:17Z",
   "presets": [
     {
       "id": "emerald-anchor",
@@ -25,9 +25,9 @@
       "gap": 4,
       "centerDot": false,
       "outline": true,
-      "opacity": 1.0,
-      "cs2Console": "cl_crosshairsize 3; cl_crosshairthickness 2; cl_crosshairgap 1; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 255; cl_crosshaircolor_g 23; cl_crosshaircolor_b 68; cl_crosshairalpha 255",
-      "updatedAt": "2026-07-29T11:02:09Z"
+      "opacity": 0.92,
+      "cs2Console": "cl_crosshairsize 3; cl_crosshairthickness 2; cl_crosshairgap 1; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 255; cl_crosshaircolor_g 23; cl_crosshaircolor_b 68; cl_crosshairalpha 235",
+      "updatedAt": "2026-08-11T13:11:17Z"
     },
     {
       "id": "cyan-classic",
@@ -60,13 +60,13 @@
       "name": "Amber Entry",
       "color": "#f59e0b",
       "length": 3,
-      "thickness": 1,
+      "thickness": 2,
       "gap": 5,
       "centerDot": false,
       "outline": true,
       "opacity": 0.9,
-      "cs2Console": "cl_crosshairsize 3; cl_crosshairthickness 1; cl_crosshairgap 2; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 245; cl_crosshaircolor_g 158; cl_crosshaircolor_b 11; cl_crosshairalpha 230",
-      "updatedAt": "2026-07-31T09:58:21Z"
+      "cs2Console": "cl_crosshairsize 3; cl_crosshairthickness 2; cl_crosshairgap 2; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 245; cl_crosshaircolor_g 158; cl_crosshaircolor_b 11; cl_crosshairalpha 230",
+      "updatedAt": "2026-08-11T13:08:07Z"
     }
   ]
 }
