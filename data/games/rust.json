@@ -4,8 +4,8 @@
   "engine": "Unity",
   "yaw": 0.1125,
   "defaultFov": 90,
-  "revision": 68,
-  "updatedAt": "2026-08-19T18:55:32Z",
+  "revision": 69,
+  "updatedAt": "2026-09-03T10:25:16Z",
   "sensitivityTable": [
     {
       "key": "400dpi-51.6cm",
