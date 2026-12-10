@@ -1,7 +1,7 @@
 {
   "pack": "Precision Headshot Dots",
-  "revision": 100,
-  "updatedAt": "2026-09-06T13:00:13Z",
+  "revision": 101,
+  "updatedAt": "2026-09-07T12:21:05Z",
   "presets": [
     {
       "id": "magenta-pixel-dot",
@@ -34,13 +34,13 @@
       "name": "Neon Green Dot",
       "color": "#39ff14",
       "length": 4,
-      "thickness": 3,
+      "thickness": 2,
       "gap": 0,
       "centerDot": true,
       "outline": true,
       "opacity": 0.92,
-      "cs2Console": "cl_crosshairsize 4; cl_crosshairthickness 3; cl_crosshairgap -3; cl_crosshairdot 1; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 57; cl_crosshaircolor_g 255; cl_crosshaircolor_b 20; cl_crosshairalpha 235",
-      "updatedAt": "2026-09-06T13:00:13Z"
+      "cs2Console": "cl_crosshairsize 4; cl_crosshairthickness 2; cl_crosshairgap -3; cl_crosshairdot 1; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 57; cl_crosshaircolor_g 255; cl_crosshaircolor_b 20; cl_crosshairalpha 235",
+      "updatedAt": "2026-09-07T12:21:05Z"
     },
     {
       "id": "cobalt-dot",
