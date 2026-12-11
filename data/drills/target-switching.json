@@ -1,16 +1,16 @@
 {
   "mode": "switching",
   "name": "Multi-Target Switching Routine",
-  "revision": 98,
-  "updatedAt": "2026-09-28T10:58:35Z",
+  "revision": 99,
+  "updatedAt": "2026-09-28T12:49:30Z",
   "difficultyProfiles": {
     "master": {
       "durationSec": 45,
       "targetCount": 5,
       "targetRadiusPx": 23,
-      "minSpacingPx": 58,
-      "spawnDelayMs": 40,
-      "calibratedAt": "2026-09-27T16:59:27Z"
+      "minSpacingPx": 56,
+      "spawnDelayMs": 50,
+      "calibratedAt": "2026-09-28T12:49:30Z"
     },
     "intermediate": {
       "durationSec": 45,
