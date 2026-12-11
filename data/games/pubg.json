@@ -4,8 +4,8 @@
   "engine": "Unreal Engine 4",
   "yaw": 0.002222,
   "defaultFov": 103,
-  "revision": 63,
-  "updatedAt": "2026-10-03T17:57:04Z",
+  "revision": 64,
+  "updatedAt": "2026-10-07T18:02:08Z",
   "sensitivityTable": [
     {
       "key": "400dpi-49.6cm",
