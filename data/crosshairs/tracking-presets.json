@@ -1,7 +1,7 @@
 {
   "pack": "High-Visibility Tracking Crosshairs",
-  "revision": 102,
-  "updatedAt": "2026-09-30T10:24:45Z",
+  "revision": 103,
+  "updatedAt": "2026-10-06T09:17:59Z",
   "presets": [
     {
       "id": "open-halo-cyan",
@@ -20,14 +20,14 @@
       "id": "coral-track",
       "name": "Coral Track",
       "color": "#fb7185",
-      "length": 2,
+      "length": 0,
       "thickness": 1,
       "gap": 2,
       "centerDot": false,
       "outline": true,
       "opacity": 0.86,
-      "cs2Console": "cl_crosshairsize 2; cl_crosshairthickness 1; cl_crosshairgap -1; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 251; cl_crosshaircolor_g 113; cl_crosshaircolor_b 133; cl_crosshairalpha 219",
-      "updatedAt": "2026-09-30T10:24:45Z"
+      "cs2Console": "cl_crosshairsize 0; cl_crosshairthickness 1; cl_crosshairgap -1; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 251; cl_crosshaircolor_g 113; cl_crosshaircolor_b 133; cl_crosshairalpha 219",
+      "updatedAt": "2026-10-06T09:17:59Z"
     },
     {
       "id": "lime-open-gap",
