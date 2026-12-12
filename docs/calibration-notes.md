@@ -4,7 +4,6 @@ Incremental preset verification and calibration summary.
 
 ## Recent Calibration Updates
 
-- `2026-10-05 20:54:33` **[crosshair]** — Reviewed gap, thickness, and outline legibility across bright and shadowed arenas.
 - `2026-10-06 12:03:49` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
 - `2026-10-06 14:37:35` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
 - `2026-10-06 16:34:19` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
@@ -64,3 +63,4 @@ Incremental preset verification and calibration summary.
 - `2026-11-01 21:05:41` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
 - `2026-11-01 21:44:23` **[crosshair]** — Reviewed gap, thickness, and outline legibility across bright and shadowed arenas.
 - `2026-11-02 11:39:02` **[crosshair]** — Reviewed gap, thickness, and outline legibility across bright and shadowed arenas.
+- `2026-11-02 11:49:24` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
