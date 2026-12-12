@@ -4,8 +4,8 @@
   "engine": "Source",
   "yaw": 0.022,
   "defaultFov": 110,
-  "revision": 63,
-  "updatedAt": "2026-10-28T10:10:33Z",
+  "revision": 64,
+  "updatedAt": "2026-11-01T09:21:19Z",
   "sensitivityTable": [
     {
       "key": "400dpi-44.6cm",
