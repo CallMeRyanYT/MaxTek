@@ -1,8 +1,8 @@
 {
   "region": "apac",
   "label": "APAC Gaming Relays",
-  "revision": 205,
-  "updatedAt": "2026-10-23T10:10:40Z",
+  "revision": 206,
+  "updatedAt": "2026-10-23T13:33:07Z",
   "endpoints": [
     {
       "id": "ap-icn",
@@ -81,9 +81,8 @@
       "provider": "OCE Edge",
       "baselineMs": 44.0,
       "lastMeasuredMs": 42.9,
-      "avgMeasuredMs": 43.9,
+      "avgMeasuredMs": 43.8,
       "recentSamplesMs": [
-        43.2,
         44.9,
         45.8,
         41.5,
@@ -92,9 +91,10 @@
         46.7,
         42.1,
         41.9,
+        42.9,
         42.9
       ],
-      "checkedAt": "2026-10-19T16:45:39Z"
+      "checkedAt": "2026-10-23T13:33:07Z"
     }
   ]
 }
