@@ -1,33 +1,33 @@
 {
   "pack": "High-Visibility Tracking Crosshairs",
-  "revision": 139,
-  "updatedAt": "2026-12-05T13:23:24Z",
+  "revision": 142,
+  "updatedAt": "2026-12-05T17:41:13Z",
   "presets": [
     {
       "id": "open-halo-cyan",
       "name": "Open Halo Cyan",
       "color": "#06b6d4",
       "length": 0,
-      "thickness": 1,
+      "thickness": 3,
       "gap": 4,
       "centerDot": true,
       "outline": true,
       "opacity": 0.98,
-      "cs2Console": "cl_crosshairsize 0; cl_crosshairthickness 1; cl_crosshairgap 1; cl_crosshairdot 1; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 6; cl_crosshaircolor_g 182; cl_crosshaircolor_b 212; cl_crosshairalpha 250",
-      "updatedAt": "2026-12-05T08:55:49Z"
+      "cs2Console": "cl_crosshairsize 0; cl_crosshairthickness 3; cl_crosshairgap 1; cl_crosshairdot 1; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 6; cl_crosshaircolor_g 182; cl_crosshaircolor_b 212; cl_crosshairalpha 250",
+      "updatedAt": "2026-12-05T15:30:22Z"
     },
     {
       "id": "coral-track",
       "name": "Coral Track",
       "color": "#fb7185",
-      "length": 3,
+      "length": 6,
       "thickness": 1.5,
-      "gap": 4,
+      "gap": 5,
       "centerDot": false,
       "outline": true,
       "opacity": 0.98,
-      "cs2Console": "cl_crosshairsize 3; cl_crosshairthickness 1.5; cl_crosshairgap 1; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 251; cl_crosshaircolor_g 113; cl_crosshaircolor_b 133; cl_crosshairalpha 250",
-      "updatedAt": "2026-12-02T13:01:25Z"
+      "cs2Console": "cl_crosshairsize 6; cl_crosshairthickness 1.5; cl_crosshairgap 2; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 251; cl_crosshaircolor_g 113; cl_crosshaircolor_b 133; cl_crosshairalpha 250",
+      "updatedAt": "2026-12-05T17:41:13Z"
     },
     {
       "id": "lime-open-gap",
