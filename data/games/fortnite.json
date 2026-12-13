@@ -4,8 +4,8 @@
   "engine": "Unreal Engine 5",
   "yaw": 0.005555,
   "defaultFov": 80,
-  "revision": 80,
-  "updatedAt": "2026-11-07T09:46:56Z",
+  "revision": 81,
+  "updatedAt": "2026-11-09T11:28:45Z",
   "sensitivityTable": [
     {
       "key": "400dpi-40.6cm",
@@ -36,6 +36,16 @@
       "inchesPer360": 15.28,
       "style": "Tactical Competitive",
       "verifiedAt": "2026-07-23T14:06:29Z"
+    },
+    {
+      "key": "400dpi-36.7cm",
+      "dpi": 400,
+      "sensitivity": 11.2131,
+      "edpi": 4485.2,
+      "cmPer360": 36.7,
+      "inchesPer360": 14.45,
+      "style": "Hybrid All-Rounder",
+      "verifiedAt": "2026-11-09T11:28:45Z"
     },
     {
       "key": "400dpi-36.6cm",
@@ -356,16 +366,6 @@
       "inchesPer360": 12.4,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-09-07T18:03:07Z"
-    },
-    {
-      "key": "800dpi-31.2cm",
-      "dpi": 800,
-      "sensitivity": 6.5949,
-      "edpi": 5275.9,
-      "cmPer360": 31.2,
-      "inchesPer360": 12.28,
-      "style": "Hybrid All-Rounder",
-      "verifiedAt": "2026-07-13T17:48:31Z"
     }
   ],
   "recommendedProfiles": [
