@@ -1,5 +1,6 @@
 'use strict';
 
+const { execFileSync, execFile } = require('node:child_process');
 const { sendJson } = require('./router');
 const { benchmarkTargets } = require('../telemetry/network');
 const { convertSensitivity, convertToAllGames } = require('../gaming/sensitivity');
@@ -11,6 +12,66 @@ const { logMatch, deleteMatch, loadMatches } = require('../gaming/matches');
 const { loadAimBests, recordAimResult, loadSavedSensitivity, saveSensitivityProfile } = require('../gaming/benchmarks');
 
 const APP_VERSION = '2.0.0';
+
+function parseReleaseRepoFromRemote(rootDir) {
+  if (!rootDir) return '';
+  try {
+    const out = execFileSync('git', ['remote', 'get-url', 'origin'], {
+      cwd: rootDir,
+      timeout: 2500,
+      windowsHide: true,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    }).trim();
+    const match = out.match(/github\.com[:/]([^/\s]+\/[^/\s]+?)(?:\.git)?$/i);
+    return match ? match[1] : '';
+  } catch {
+    return '';
+  }
+}
+
+function resolveReleaseRepo(config) {
+  const envRepo = String(process.env.MAXTEK_UPDATE_REPO || '').trim();
+  if (envRepo && envRepo.includes('/')) return envRepo;
+  const cfgRepo = String((config && config.updates && config.updates.releaseRepo) || '').trim();
+  if (cfgRepo && cfgRepo.includes('/')) return cfgRepo;
+  return parseReleaseRepoFromRemote(config && config.rootDir);
+}
+
+function isNewerSemver(currentStr, latestStr) {
+  const parse = (v) =>
+    String(v || '')
+      .trim()
+      .replace(/^v/i, '')
+      .split('-')[0]
+      .split('.')
+      .map((n) => Number.parseInt(n, 10));
+  const c = parse(currentStr);
+  const l = parse(latestStr);
+  if (c.some(Number.isNaN) || l.some(Number.isNaN)) {
+    return String(currentStr || '').replace(/^v/i, '') !== String(latestStr || '').replace(/^v/i, '');
+  }
+  const len = Math.max(c.length, l.length, 3);
+  for (let i = 0; i < len; i += 1) {
+    const cv = c[i] || 0;
+    const lv = l[i] || 0;
+    if (lv > cv) return true;
+    if (lv < cv) return false;
+  }
+  return false;
+}
+
+function tryReadGhAuthToken() {
+  const envTok = String(process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '').trim();
+  if (envTok) return Promise.resolve(envTok);
+  return new Promise((resolve) => {
+    execFile('gh', ['auth', 'token'], { timeout: 3000, windowsHide: true }, (err, stdout) => {
+      if (err) return resolve(null);
+      const tok = String(stdout || '').trim();
+      resolve(tok || null);
+    });
+  });
+}
 
 function registerApiRoutes(router, ctx) {
   const { config, games, sampler, pluginRegistry, eventBus } = ctx;
@@ -219,23 +280,106 @@ function registerApiRoutes(router, ctx) {
     sendJson(res, 200, restored);
   });
 
+  const detectedReleaseRepo = resolveReleaseRepo(config);
+  const updateState = {
+    supported: true,
+    canAutoInstall: false,
+    currentVersion: APP_VERSION,
+    latestVersion: null,
+    latestTag: null,
+    releaseUrl: null,
+    releaseNotes: null,
+    releaseRepo: detectedReleaseRepo,
+    updateAvailable: false,
+    autoUpdate: false,
+    state: 'idle',
+    progressPct: 0,
+    message: detectedReleaseRepo
+      ? `Running MaxTek v${APP_VERSION}.`
+      : `Running MaxTek v${APP_VERSION} (local build).`,
+    checkedAt: null
+  };
+
+  async function checkGithubReleases() {
+    const repo = resolveReleaseRepo(config);
+    updateState.releaseRepo = repo;
+    if (!repo || !repo.includes('/')) {
+      updateState.updateAvailable = false;
+      updateState.state = 'up_to_date';
+      updateState.message = `Running local MaxTek v${APP_VERSION}.`;
+      updateState.checkedAt = new Date().toISOString();
+      return updateState;
+    }
+
+    const apiUrl = `https://api.github.com/repos/${repo}/releases/latest`;
+    const headers = {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': `MaxTek/${APP_VERSION}`
+    };
+
+    try {
+      let resp = await fetch(apiUrl, { headers });
+      if (resp.status === 404 || resp.status === 403) {
+        const token = await tryReadGhAuthToken();
+        if (token) {
+          resp = await fetch(apiUrl, {
+            headers: { ...headers, Authorization: `Bearer ${token}` }
+          });
+        }
+      }
+
+      if (!resp.ok) {
+        updateState.state = 'error';
+        updateState.message = `Could not reach GitHub Releases (HTTP ${resp.status}).`;
+        updateState.checkedAt = new Date().toISOString();
+        return updateState;
+      }
+
+      const data = await resp.json();
+      const tag = String(data.tag_name || '').trim();
+      const cleanVer = tag.replace(/^v/i, '');
+      const htmlUrl = data.html_url || null;
+      const body = data.body || null;
+
+      updateState.latestTag = tag || null;
+      updateState.latestVersion = cleanVer || null;
+      updateState.releaseUrl = htmlUrl;
+      updateState.releaseNotes = body;
+      updateState.checkedAt = new Date().toISOString();
+
+      if (cleanVer && isNewerSemver(APP_VERSION, cleanVer)) {
+        updateState.updateAvailable = true;
+        updateState.state = 'available';
+        updateState.message = `New update ${tag} is available on GitHub!`;
+      } else {
+        updateState.updateAvailable = false;
+        updateState.state = 'up_to_date';
+        updateState.message = `You're on the latest version (v${APP_VERSION}).`;
+      }
+      return updateState;
+    } catch (err) {
+      updateState.state = 'error';
+      updateState.message = `Update check failed: ${err.message}`;
+      updateState.checkedAt = new Date().toISOString();
+      return updateState;
+    }
+  }
+
   router.get('/api/updates/status', ({ res }) => {
-    sendJson(res, 200, {
-      supported: false,
-      currentVersion: APP_VERSION,
-      autoUpdate: false,
-      state: 'idle',
-      message: `Running MaxTek v${APP_VERSION} (local Node server).`
-    });
+    sendJson(res, 200, updateState);
   });
 
-  router.post('/api/updates/check', ({ res }) => {
+  router.post('/api/updates/check', async ({ res }) => {
+    const st = await checkGithubReleases();
+    sendJson(res, 200, st);
+  });
+
+  router.post('/api/updates/install', ({ res }) => {
     sendJson(res, 200, {
-      supported: false,
-      currentVersion: APP_VERSION,
-      autoUpdate: false,
-      state: 'up_to_date',
-      message: `Running MaxTek v${APP_VERSION} (local build).`
+      ...updateState,
+      message: updateState.releaseUrl
+        ? `Open ${updateState.releaseUrl} to download ${updateState.latestTag || 'the latest release'}.`
+        : 'In-app auto-install is available in the standalone MaxTek.exe desktop build.'
     });
   });
 }

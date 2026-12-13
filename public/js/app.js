@@ -3,6 +3,7 @@
   const telemetrySubscribers = new Set();
   const tabActivateHandlers = new Map();
   let lastSnapshot = null;
+  let latestUpdateStatus = null;
 
   function activateTab(tabId) {
     const buttons = document.querySelectorAll('#main-nav-tabs .tab-btn');
@@ -55,9 +56,45 @@
 
   function renderUpdateStatus(st) {
     if (!st) return;
-    const verLabel = document.getElementById('app-version-label');
-    if (verLabel && st.currentVersion) {
-      verLabel.textContent = `v${st.currentVersion}`;
+    latestUpdateStatus = st;
+
+    const verText = st.currentVersion ? `v${st.currentVersion}` : 'v2.0.0';
+    const checkBtn = document.getElementById('check-updates-btn');
+    if (checkBtn) {
+      checkBtn.classList.remove('btn-primary', 'btn-secondary', 'btn-update-ready');
+      if (st.state === 'ready') {
+        checkBtn.classList.add('btn-primary', 'btn-update-ready');
+        checkBtn.disabled = false;
+        checkBtn.textContent = `Update & Restart (${st.latestTag || 'New'})`;
+        checkBtn.title = `Install MaxTek ${st.latestTag || ''} and restart now`;
+      } else if (st.state === 'available') {
+        checkBtn.classList.add('btn-primary', 'btn-update-ready');
+        checkBtn.disabled = false;
+        checkBtn.textContent = `Update to ${st.latestTag || 'Latest'}`;
+        checkBtn.title = st.canAutoInstall
+          ? `Download and install MaxTek ${st.latestTag || ''}`
+          : `Open release page to download MaxTek ${st.latestTag || ''}`;
+      } else if (st.state === 'downloading') {
+        checkBtn.classList.add('btn-primary');
+        checkBtn.disabled = true;
+        checkBtn.textContent = `Downloading ${st.progressPct || 0}%...`;
+        checkBtn.title = st.message || 'Downloading update...';
+      } else if (st.state === 'installing') {
+        checkBtn.classList.add('btn-primary');
+        checkBtn.disabled = true;
+        checkBtn.textContent = 'Restarting...';
+        checkBtn.title = st.message || 'Installing update...';
+      } else {
+        checkBtn.classList.add('btn-secondary');
+        checkBtn.disabled = false;
+        checkBtn.innerHTML = `Check Updates <span class="ver-pill" id="app-version-label">${verText}</span>`;
+        checkBtn.title = 'Check for a newer release of MaxTek';
+      }
+    } else {
+      const verLabel = document.getElementById('app-version-label');
+      if (verLabel && st.currentVersion) {
+        verLabel.textContent = verText;
+      }
     }
 
     const banner = document.getElementById('update-banner');
@@ -92,10 +129,43 @@
       } else {
         progWrap.style.display = 'none';
         installBtn.disabled = false;
-        installBtn.textContent = st.state === 'ready' ? 'Restart & Update Now' : 'Download & Update Now';
+        if (st.state === 'ready') {
+          installBtn.textContent = 'Restart & Update Now';
+        } else if (st.canAutoInstall === false) {
+          installBtn.textContent = `Download ${st.latestTag || 'Update'}`;
+        } else {
+          installBtn.textContent = 'Download & Update Now';
+        }
       }
     } else {
       banner.style.display = 'none';
+    }
+  }
+
+  async function triggerInstallOrOpenRelease() {
+    const st = latestUpdateStatus;
+    if (st && st.canAutoInstall === false && st.releaseUrl) {
+      window.open(st.releaseUrl, '_blank', 'noopener');
+      window.MaxTekApi.toast(`Opened ${st.latestTag || 'latest'} release download page.`);
+      return;
+    }
+    const installBtn = document.getElementById('update-install-btn');
+    const checkBtn = document.getElementById('check-updates-btn');
+    if (installBtn) {
+      installBtn.disabled = true;
+      installBtn.textContent = 'Updating...';
+    }
+    if (checkBtn) {
+      checkBtn.disabled = true;
+      checkBtn.textContent = 'Updating...';
+    }
+    try {
+      const next = await window.MaxTekApi.post('/api/updates/install');
+      renderUpdateStatus(next);
+      window.MaxTekApi.toast(next.message || 'Installing update & restarting MaxTek...');
+    } catch (err) {
+      window.MaxTekApi.toast(err.message || 'Update install failed.', true);
+      if (latestUpdateStatus) renderUpdateStatus(latestUpdateStatus);
     }
   }
 
@@ -106,6 +176,10 @@
 
     if (checkBtn) {
       checkBtn.addEventListener('click', async () => {
+        if (latestUpdateStatus && (latestUpdateStatus.state === 'ready' || latestUpdateStatus.state === 'available')) {
+          await triggerInstallOrOpenRelease();
+          return;
+        }
         checkBtn.disabled = true;
         try {
           const st = await window.MaxTekApi.post('/api/updates/check', { autoDownload: true });
@@ -113,25 +187,14 @@
           window.MaxTekApi.toast(st.message || 'Checked for updates.');
         } catch (err) {
           window.MaxTekApi.toast(err.message || 'Update check unavailable in this build.', true);
-        } finally {
           checkBtn.disabled = false;
         }
       });
     }
 
     if (installBtn) {
-      installBtn.addEventListener('click', async () => {
-        installBtn.disabled = true;
-        installBtn.textContent = 'Updating...';
-        try {
-          const st = await window.MaxTekApi.post('/api/updates/install');
-          renderUpdateStatus(st);
-          window.MaxTekApi.toast('Installing update & restarting MaxTek...');
-        } catch (err) {
-          window.MaxTekApi.toast(err.message, true);
-          installBtn.disabled = false;
-          installBtn.textContent = 'Update & Restart Now';
-        }
+      installBtn.addEventListener('click', () => {
+        triggerInstallOrOpenRelease();
       });
     }
 
@@ -142,7 +205,14 @@
     }
 
     window.MaxTekApi.get('/api/updates/status')
-      .then(renderUpdateStatus)
+      .then((st) => {
+        renderUpdateStatus(st);
+        if (st && st.supported && st.state === 'idle' && !st.checkedAt && st.releaseRepo && st.canAutoInstall === false) {
+          window.MaxTekApi.post('/api/updates/check', { autoDownload: false })
+            .then(renderUpdateStatus)
+            .catch(() => {});
+        }
+      })
       .catch(() => {});
   }
 

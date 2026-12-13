@@ -32,7 +32,7 @@ internal sealed class NetworkTarget
 internal sealed class DesktopUserSettings
 {
     [JsonPropertyName("startWithWindows")] public bool StartWithWindows { get; set; } = false;
-    [JsonPropertyName("autoUpdate")] public bool AutoUpdate { get; set; } = false;
+    [JsonPropertyName("autoUpdate")] public bool AutoUpdate { get; set; } = true;
     [JsonPropertyName("trayNotifications")] public bool TrayNotifications { get; set; } = false;
     [JsonPropertyName("updateRepo")] public string UpdateRepo { get; set; } = "";
 }

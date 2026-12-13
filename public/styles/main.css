@@ -754,3 +754,12 @@ th {
   max-width: 320px;
   margin-top: 6px;
 }
+
+.btn-update-ready {
+  animation: update-btn-glow 2.2s ease-in-out infinite;
+}
+
+@keyframes update-btn-glow {
+  0%, 100% { box-shadow: 0 0 14px rgba(255, 23, 68, 0.45); }
+  50% { box-shadow: 0 0 26px rgba(255, 59, 92, 0.85); }
+}

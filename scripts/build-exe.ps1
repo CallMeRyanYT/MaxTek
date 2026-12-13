@@ -1,5 +1,6 @@
 ﻿param(
-    [switch]$FrameworkDependent
+    [switch]$FrameworkDependent,
+    [string]$ReleaseRepo = ""
 )
 
 $ErrorActionPreference = 'Stop'
@@ -8,10 +9,22 @@ $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot '..')
 $ProjPath = Join-Path $RepoRoot 'desktop\MaxTek.Desktop\MaxTek.Desktop.csproj'
 $DistDir = Join-Path $RepoRoot 'dist'
 
+if ([string]::IsNullOrWhiteSpace($ReleaseRepo)) {
+    try {
+        $remoteUrl = (git -C $RepoRoot remote get-url origin 2>$null)
+        if ($remoteUrl -match 'github\.com[:/]([^/]+/[^/.]+?)(?:\.git)?$') {
+            $ReleaseRepo = $matches[1]
+        }
+    } catch {}
+}
+
 Write-Host "==> [1/3] Generating Neon Red MaxTek Windows .ico icon..." -ForegroundColor Red
 node (Join-Path $RepoRoot 'scripts\generate-icon.js')
 
 Write-Host "==> [2/3] Publishing standalone single-file MaxTek.exe (win-x64)..." -ForegroundColor Red
+if (-not [string]::IsNullOrWhiteSpace($ReleaseRepo)) {
+    Write-Host "    Embedding GitHub Releases feed: $ReleaseRepo" -ForegroundColor DarkGray
+}
 if (Test-Path $DistDir) {
     Remove-Item -Path $DistDir -Recurse -Force
 }
@@ -28,6 +41,7 @@ dotnet publish $ProjPath `
     -p:EnableCompressionInSingleFile=true `
     -p:DebugType=none `
     -p:DebugSymbols=false `
+    "-p:MaxTekReleaseRepo=$ReleaseRepo" `
     -o $DistDir
 
 if ($LASTEXITCODE -ne 0) {

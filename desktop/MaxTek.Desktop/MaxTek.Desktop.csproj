@@ -15,6 +15,13 @@
     <Description>Local Windows Gaming Hub, Match &amp; K/D Tracker, Aim &amp; Speed Lab, Sensitivity Converter, and Game Utilities</Description>
   </PropertyGroup>
 
+  <ItemGroup Condition="'$(MaxTekReleaseRepo)' != ''">
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>MaxTekReleaseRepo</_Parameter1>
+      <_Parameter2>$(MaxTekReleaseRepo)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
   </ItemGroup>

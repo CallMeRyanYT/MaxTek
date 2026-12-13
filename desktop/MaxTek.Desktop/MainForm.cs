@@ -23,6 +23,7 @@ internal sealed class MainForm : Form
     private PluginLoader? _pluginLoader;
     private AutoUpdater? _updater;
     private EmbeddedServer? _server;
+    private CancellationTokenSource? _bgUpdateCts;
 
     private readonly WebView2 _webView = new();
     private readonly Panel _splashPanel = new();
@@ -165,7 +166,9 @@ internal sealed class MainForm : Form
         menu.Items.Add("Check for Updates", null, async (_, _) =>
         {
             if (_updater == null) return;
-            var st = await _updater.CheckForUpdatesAsync(autoDownloadIfEnabled: false);
+            var st = await _updater.CheckForUpdatesAsync(autoDownloadIfEnabled: _state?.Settings.AutoUpdate ?? true);
+            if (st.UpdateAvailable)
+                BeginInvoke(RestoreWindow);
             ShowBalloon("MaxTek", st.Message, ToolTipIcon.Info);
         });
         menu.Items.Add("Open Local Data Folder", null, (_, _) =>
@@ -209,6 +212,9 @@ internal sealed class MainForm : Form
 
     private void DisposeEngine()
     {
+        try { _bgUpdateCts?.Cancel(); } catch { }
+        _bgUpdateCts?.Dispose();
+        _bgUpdateCts = null;
         _server?.Dispose();
         _server = null;
         _pluginLoader?.Dispose();
@@ -234,9 +240,32 @@ internal sealed class MainForm : Form
             // Optionally load plugins from %APPDATA%\MaxTek\plugins\ (no-op if missing or empty)
             _pluginLoader.DiscoverAndStart(url);
 
-            if (!_smokeTest && _startMinimized)
+            if (!_smokeTest)
             {
-                Hide();
+                if (_startMinimized)
+                    Hide();
+
+                // Silently check for newer GitHub Releases 3s after launch and every 30 min while running
+                // (updates in-app banner & header button via SSE; zero tray balloon spam)
+                _bgUpdateCts = new CancellationTokenSource();
+                var bgCt = _bgUpdateCts.Token;
+                _ = Task.Run(async () =>
+                {
+                    try
+                    {
+                        await Task.Delay(3000, bgCt).ConfigureAwait(false);
+                        while (!bgCt.IsCancellationRequested)
+                        {
+                            if (_updater != null && _state != null)
+                            {
+                                await _updater.CheckForUpdatesAsync(autoDownloadIfEnabled: _state.Settings.AutoUpdate).ConfigureAwait(false);
+                            }
+                            await Task.Delay(TimeSpan.FromMinutes(30), bgCt).ConfigureAwait(false);
+                        }
+                    }
+                    catch (OperationCanceledException) { }
+                    catch { }
+                }, bgCt);
             }
 
             _splashStatus.Text = "Initializing Edge WebView2 HUD...";
@@ -271,10 +300,11 @@ internal sealed class MainForm : Form
                 var matchesOk = (await http.GetAsync($"{url}/api/matches")).IsSuccessStatusCode;
                 var aimOk = (await http.GetAsync($"{url}/api/aim/bests")).IsSuccessStatusCode;
                 var pluginsOk = (await http.GetAsync($"{url}/api/plugins")).IsSuccessStatusCode;
+                var updatesOk = (await http.GetAsync($"{url}/api/updates/status")).IsSuccessStatusCode;
                 File.WriteAllText(
                     Path.Combine(Path.GetTempPath(), "maxtek-smoke-result.txt"),
-                    $"nav={okNav} health={healthOk} games={gamesOk} matches={matchesOk} aim={aimOk} plugins={pluginsOk}");
-                Environment.ExitCode = okNav && healthOk && gamesOk && matchesOk && aimOk && pluginsOk ? 0 : 1;
+                    $"nav={okNav} health={healthOk} games={gamesOk} matches={matchesOk} aim={aimOk} plugins={pluginsOk} updates={updatesOk}");
+                Environment.ExitCode = okNav && healthOk && gamesOk && matchesOk && aimOk && pluginsOk && updatesOk ? 0 : 1;
                 ExitApp();
             }
         }

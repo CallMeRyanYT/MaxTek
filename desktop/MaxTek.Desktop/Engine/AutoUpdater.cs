@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Reflection;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -10,13 +11,15 @@ namespace MaxTek.Desktop.Engine;
 internal sealed class UpdateStatusDto
 {
     [JsonPropertyName("supported")] public bool Supported { get; set; } = true;
+    [JsonPropertyName("canAutoInstall")] public bool CanAutoInstall { get; set; } = true;
     [JsonPropertyName("currentVersion")] public string CurrentVersion { get; set; } = "2.0.0";
     [JsonPropertyName("latestVersion")] public string? LatestVersion { get; set; }
     [JsonPropertyName("latestTag")] public string? LatestTag { get; set; }
     [JsonPropertyName("releaseUrl")] public string? ReleaseUrl { get; set; }
     [JsonPropertyName("releaseNotes")] public string? ReleaseNotes { get; set; }
+    [JsonPropertyName("releaseRepo")] public string? ReleaseRepo { get; set; }
     [JsonPropertyName("updateAvailable")] public bool UpdateAvailable { get; set; }
-    [JsonPropertyName("autoUpdate")] public bool AutoUpdate { get; set; } = false;
+    [JsonPropertyName("autoUpdate")] public bool AutoUpdate { get; set; } = true;
     [JsonPropertyName("state")] public string State { get; set; } = "idle";
     [JsonPropertyName("progressPct")] public int ProgressPct { get; set; }
     [JsonPropertyName("message")] public string Message { get; set; } = "Ready to check for updates.";
@@ -30,8 +33,12 @@ internal sealed class AutoUpdater : IDisposable
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromMinutes(3) };
     private readonly SemaphoreSlim _opLock = new(1, 1);
 
+    private string? _assetApiUrl;
     private string? _browserDownloadUrl;
     private string? _stagedExePath;
+    private string? _cachedToken;
+    private bool _tokenProbed;
+    private bool _usedAuthForRelease;
 
     public UpdateStatusDto Status { get; } = new();
     public event Action<UpdateStatusDto>? OnStatusChanged;
@@ -44,7 +51,22 @@ internal sealed class AutoUpdater : IDisposable
         var ver = v != null ? $"{v.Major}.{v.Minor}.{Math.Max(0, v.Build)}" : "2.0.0";
         Status.CurrentVersion = ver;
         Status.AutoUpdate = state.Settings.AutoUpdate;
+        Status.ReleaseRepo = ResolveReleaseRepo();
         _http.DefaultRequestHeaders.UserAgent.ParseAdd($"MaxTek/{ver}");
+    }
+
+    private static string ReadEmbeddedReleaseRepo()
+    {
+        try
+        {
+            var attrs = Assembly.GetExecutingAssembly().GetCustomAttributes<AssemblyMetadataAttribute>();
+            var match = attrs.FirstOrDefault(a => string.Equals(a.Key, "MaxTekReleaseRepo", StringComparison.OrdinalIgnoreCase));
+            return (match?.Value ?? "").Trim();
+        }
+        catch
+        {
+            return "";
+        }
     }
 
     private string ResolveReleaseRepo()
@@ -52,7 +74,53 @@ internal sealed class AutoUpdater : IDisposable
         var envRepo = Environment.GetEnvironmentVariable("MAXTEK_UPDATE_REPO");
         if (!string.IsNullOrWhiteSpace(envRepo)) return envRepo.Trim();
         if (!string.IsNullOrWhiteSpace(_state.Settings.UpdateRepo)) return _state.Settings.UpdateRepo.Trim();
-        return _state.DefaultReleaseRepo;
+        if (!string.IsNullOrWhiteSpace(_state.DefaultReleaseRepo)) return _state.DefaultReleaseRepo.Trim();
+        return ReadEmbeddedReleaseRepo();
+    }
+
+    private async Task<string?> TryGetAuthTokenAsync(bool forceRefresh = false)
+    {
+        if (_tokenProbed && !forceRefresh) return _cachedToken;
+        _tokenProbed = true;
+
+        var envToken = Environment.GetEnvironmentVariable("GH_TOKEN") ?? Environment.GetEnvironmentVariable("GITHUB_TOKEN");
+        if (!string.IsNullOrWhiteSpace(envToken))
+        {
+            _cachedToken = envToken.Trim();
+            return _cachedToken;
+        }
+
+        try
+        {
+            var psi = new ProcessStartInfo
+            {
+                FileName = "gh",
+                Arguments = "auth token",
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                StandardOutputEncoding = Encoding.UTF8
+            };
+            using var proc = new Process { StartInfo = psi };
+            if (!proc.Start()) return null;
+            var outTask = proc.StandardOutput.ReadToEndAsync();
+            using var cts = new CancellationTokenSource(4000);
+            await proc.WaitForExitAsync(cts.Token).ConfigureAwait(false);
+            if (proc.ExitCode == 0)
+            {
+                var tok = (await outTask.ConfigureAwait(false)).Trim();
+                if (!string.IsNullOrWhiteSpace(tok))
+                {
+                    _cachedToken = tok;
+                    return _cachedToken;
+                }
+            }
+        }
+        catch { }
+
+        _cachedToken = null;
+        return null;
     }
 
     private void Notify()
@@ -76,6 +144,7 @@ internal sealed class AutoUpdater : IDisposable
         try
         {
             var repo = ResolveReleaseRepo();
+            Status.ReleaseRepo = repo;
             if (string.IsNullOrWhiteSpace(repo) || !repo.Contains('/'))
             {
                 Status.UpdateAvailable = false;
@@ -87,68 +156,105 @@ internal sealed class AutoUpdater : IDisposable
             }
 
             Status.State = "checking";
-            Status.Message = "Checking for a newer version of MaxTek...";
+            Status.Message = "Checking GitHub Releases for a newer version of MaxTek...";
             Notify();
 
             var apiUrl = $"https://api.github.com/repos/{repo}/releases/latest";
-            using var req = new HttpRequestMessage(HttpMethod.Get, apiUrl);
-            req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
+            HttpResponseMessage resp;
+            string? usedToken = null;
 
-            using var resp = await _http.SendAsync(req).ConfigureAwait(false);
-            if (!resp.IsSuccessStatusCode)
+            using (var req = new HttpRequestMessage(HttpMethod.Get, apiUrl))
             {
-                Status.State = "error";
-                Status.Message = $"Could not reach release feed (HTTP {(int)resp.StatusCode}).";
-                Status.CheckedAt = DateTime.UtcNow.ToString("O");
-                Notify();
-                return Status;
+                req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
+                resp = await _http.SendAsync(req).ConfigureAwait(false);
             }
 
-            var json = await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
-            using var doc = JsonDocument.Parse(json);
-            var root = doc.RootElement;
-
-            var tag = root.TryGetProperty("tag_name", out var tEl) ? tEl.GetString() ?? "" : "";
-            var cleanVer = tag.TrimStart('v', 'V');
-            var htmlUrl = root.TryGetProperty("html_url", out var uEl) ? uEl.GetString() : null;
-            var body = root.TryGetProperty("body", out var bEl) ? bEl.GetString() : null;
-
-            string? browserUrl = null;
-            if (root.TryGetProperty("assets", out var assetsEl) && assetsEl.ValueKind == JsonValueKind.Array)
+            // Fallback to local gh/env auth token if repo is private or rate-limited
+            if ((int)resp.StatusCode is 404 or 403)
             {
-                foreach (var asset in assetsEl.EnumerateArray())
+                var token = await TryGetAuthTokenAsync().ConfigureAwait(false);
+                if (!string.IsNullOrWhiteSpace(token))
                 {
-                    var name = asset.TryGetProperty("name", out var nEl) ? nEl.GetString() ?? "" : "";
-                    if (name.Equals("MaxTek.exe", StringComparison.OrdinalIgnoreCase) &&
-                        asset.TryGetProperty("browser_download_url", out var dlEl))
-                    {
-                        browserUrl = dlEl.GetString();
-                        break;
-                    }
+                    resp.Dispose();
+                    usedToken = token;
+                    using var authReq = new HttpRequestMessage(HttpMethod.Get, apiUrl);
+                    authReq.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
+                    authReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    resp = await _http.SendAsync(authReq).ConfigureAwait(false);
                 }
             }
 
-            _browserDownloadUrl = browserUrl;
-            Status.LatestTag = tag;
-            Status.LatestVersion = cleanVer;
-            Status.ReleaseUrl = htmlUrl;
-            Status.ReleaseNotes = body;
-            Status.CheckedAt = DateTime.UtcNow.ToString("O");
+            using (resp)
+            {
+                if (!resp.IsSuccessStatusCode)
+                {
+                    Status.State = "error";
+                    Status.Message = $"Could not reach GitHub Releases (HTTP {(int)resp.StatusCode}).";
+                    Status.CheckedAt = DateTime.UtcNow.ToString("O");
+                    Notify();
+                    return Status;
+                }
 
-            if (!string.IsNullOrEmpty(cleanVer) && IsNewerVersion(Status.CurrentVersion, cleanVer) && !string.IsNullOrEmpty(browserUrl))
-            {
-                Status.UpdateAvailable = true;
-                Status.State = "available";
-                Status.Message = $"New update {tag} is available.";
-                Notify();
-            }
-            else
-            {
-                Status.UpdateAvailable = false;
-                Status.State = "up_to_date";
-                Status.Message = $"You're on the latest version (v{Status.CurrentVersion}).";
-                Notify();
-                return Status;
+                var json = await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
+                using var doc = JsonDocument.Parse(json);
+                var root = doc.RootElement;
+
+                var tag = root.TryGetProperty("tag_name", out var tEl) ? tEl.GetString() ?? "" : "";
+                var cleanVer = tag.TrimStart('v', 'V');
+                var htmlUrl = root.TryGetProperty("html_url", out var uEl) ? uEl.GetString() : null;
+                var body = root.TryGetProperty("body", out var bEl) ? bEl.GetString() : null;
+
+                string? assetApiUrl = null;
+                string? browserUrl = null;
+                if (root.TryGetProperty("assets", out var assetsEl) && assetsEl.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (var asset in assetsEl.EnumerateArray())
+                    {
+                        var name = asset.TryGetProperty("name", out var nEl) ? nEl.GetString() ?? "" : "";
+                        if (name.Equals("MaxTek.exe", StringComparison.OrdinalIgnoreCase))
+                        {
+                            if (asset.TryGetProperty("url", out var apiEl)) assetApiUrl = apiEl.GetString();
+                            if (asset.TryGetProperty("browser_download_url", out var dlEl)) browserUrl = dlEl.GetString();
+                            break;
+                        }
+                        if (assetApiUrl == null && name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+                        {
+                            if (asset.TryGetProperty("url", out var apiEl)) assetApiUrl = apiEl.GetString();
+                            if (asset.TryGetProperty("browser_download_url", out var dlEl)) browserUrl = dlEl.GetString();
+                        }
+                    }
+                }
+
+                _assetApiUrl = assetApiUrl;
+                _browserDownloadUrl = browserUrl;
+                _usedAuthForRelease = !string.IsNullOrWhiteSpace(usedToken);
+                if (_usedAuthForRelease) _cachedToken = usedToken;
+
+                var hasExeAsset = !string.IsNullOrEmpty(assetApiUrl) || !string.IsNullOrEmpty(browserUrl);
+                Status.LatestTag = tag;
+                Status.LatestVersion = cleanVer;
+                Status.ReleaseUrl = htmlUrl;
+                Status.ReleaseNotes = body;
+                Status.CanAutoInstall = hasExeAsset;
+                Status.CheckedAt = DateTime.UtcNow.ToString("O");
+
+                if (!string.IsNullOrEmpty(cleanVer) && IsNewerVersion(Status.CurrentVersion, cleanVer))
+                {
+                    Status.UpdateAvailable = true;
+                    Status.State = "available";
+                    Status.Message = hasExeAsset
+                        ? $"New update {tag} is available on GitHub!"
+                        : $"New release {tag} is available on GitHub (open release page to download).";
+                    Notify();
+                }
+                else
+                {
+                    Status.UpdateAvailable = false;
+                    Status.State = "up_to_date";
+                    Status.Message = $"You're on the latest version (v{Status.CurrentVersion}).";
+                    Notify();
+                    return Status;
+                }
             }
         }
         catch (Exception ex)
@@ -164,7 +270,7 @@ internal sealed class AutoUpdater : IDisposable
             _opLock.Release();
         }
 
-        if (autoDownloadIfEnabled && _state.Settings.AutoUpdate && Status.UpdateAvailable)
+        if (autoDownloadIfEnabled && Status.UpdateAvailable && Status.CanAutoInstall)
         {
             await DownloadUpdateAsync().ConfigureAwait(false);
         }
@@ -177,7 +283,11 @@ internal sealed class AutoUpdater : IDisposable
         await _opLock.WaitAsync().ConfigureAwait(false);
         try
         {
-            if (string.IsNullOrWhiteSpace(_browserDownloadUrl))
+            var token = _usedAuthForRelease ? await TryGetAuthTokenAsync().ConfigureAwait(false) : null;
+            var useAuthApi = _usedAuthForRelease && !string.IsNullOrWhiteSpace(token) && !string.IsNullOrWhiteSpace(_assetApiUrl);
+            var targetUrl = useAuthApi ? _assetApiUrl : (_browserDownloadUrl ?? _assetApiUrl);
+
+            if (string.IsNullOrWhiteSpace(targetUrl))
                 throw new InvalidOperationException("No downloadable MaxTek.exe found for the latest release.");
 
             var updatesDir = Path.Combine(_state.AppDataDir, "updates");
@@ -191,7 +301,33 @@ internal sealed class AutoUpdater : IDisposable
             Status.Message = $"Downloading MaxTek {safeTag}...";
             Notify();
 
-            using var resp = await _http.GetAsync(_browserDownloadUrl, HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false);
+            HttpResponseMessage resp;
+            using (var req = new HttpRequestMessage(HttpMethod.Get, targetUrl))
+            {
+                if (useAuthApi)
+                {
+                    req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/octet-stream"));
+                }
+                resp = await _http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false);
+            }
+
+            // Fallback to authenticated asset API if public browser URL fails (e.g., private repo)
+            if (!resp.IsSuccessStatusCode && !useAuthApi && !string.IsNullOrWhiteSpace(_assetApiUrl))
+            {
+                var fallbackToken = await TryGetAuthTokenAsync().ConfigureAwait(false);
+                if (!string.IsNullOrWhiteSpace(fallbackToken))
+                {
+                    resp.Dispose();
+                    using var authReq = new HttpRequestMessage(HttpMethod.Get, _assetApiUrl);
+                    authReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", fallbackToken);
+                    authReq.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/octet-stream"));
+                    resp = await _http.SendAsync(authReq, HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false);
+                }
+            }
+
+            using (resp)
+            {
             resp.EnsureSuccessStatusCode();
             var totalBytes = resp.Content.Headers.ContentLength ?? 0;
 
@@ -219,6 +355,7 @@ internal sealed class AutoUpdater : IDisposable
                     }
                 }
             }
+            }
 
             var fi = new FileInfo(tempFile);
             if (fi.Length < 1_000_000)
@@ -235,7 +372,7 @@ internal sealed class AutoUpdater : IDisposable
             _stagedExePath = targetFile;
             Status.ProgressPct = 100;
             Status.State = "ready";
-            Status.Message = $"MaxTek {safeTag} is downloaded and ready to install.";
+            Status.Message = $"MaxTek {safeTag} is downloaded and ready! Click Update & Restart Now.";
             Notify();
             return Status;
         }
