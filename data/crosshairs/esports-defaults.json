@@ -1,20 +1,20 @@
 {
   "pack": "Tournament Baseline Presets",
-  "revision": 155,
-  "updatedAt": "2026-12-05T18:17:05Z",
+  "revision": 156,
+  "updatedAt": "2026-12-10T14:30:04Z",
   "presets": [
     {
       "id": "lan-static-green",
       "name": "LAN Static Green",
       "color": "#00ff66",
       "length": 4,
-      "thickness": 2.5,
+      "thickness": 1.5,
       "gap": 2,
       "centerDot": false,
       "outline": true,
       "opacity": 0.92,
-      "cs2Console": "cl_crosshairsize 4; cl_crosshairthickness 2.5; cl_crosshairgap -1; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 0; cl_crosshaircolor_g 255; cl_crosshaircolor_b 102; cl_crosshairalpha 235",
-      "updatedAt": "2026-12-02T16:30:39Z"
+      "cs2Console": "cl_crosshairsize 4; cl_crosshairthickness 1.5; cl_crosshairgap -1; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 0; cl_crosshaircolor_g 255; cl_crosshaircolor_b 102; cl_crosshairalpha 235",
+      "updatedAt": "2026-12-10T14:30:04Z"
     },
     {
       "id": "lan-static-yellow",
