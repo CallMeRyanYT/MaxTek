@@ -1,8 +1,8 @@
 {
   "region": "eu",
   "label": "Europe Gaming Relays",
-  "revision": 246,
-  "updatedAt": "2026-12-03T15:08:02Z",
+  "revision": 248,
+  "updatedAt": "2026-12-04T13:33:41Z",
   "endpoints": [
     {
       "id": "eu-sto",
@@ -57,10 +57,9 @@
       "port": 443,
       "provider": "LINX Edge",
       "baselineMs": 24.0,
-      "lastMeasuredMs": 25.6,
+      "lastMeasuredMs": 26.5,
       "avgMeasuredMs": 25.0,
       "recentSamplesMs": [
-        27.0,
         23.7,
         23.0,
         26.2,
@@ -69,9 +68,10 @@
         22.0,
         24.2,
         26.4,
-        25.6
+        25.6,
+        26.5
       ],
-      "checkedAt": "2026-11-17T17:58:41Z"
+      "checkedAt": "2026-12-04T13:33:41Z"
     },
     {
       "id": "eu-waw",
@@ -80,10 +80,9 @@
       "port": 443,
       "provider": "Central EU",
       "baselineMs": 27.0,
-      "lastMeasuredMs": 24.2,
-      "avgMeasuredMs": 26.8,
+      "lastMeasuredMs": 26.2,
+      "avgMeasuredMs": 27.0,
       "recentSamplesMs": [
-        24.5,
         25.8,
         26.8,
         27.2,
@@ -92,9 +91,10 @@
         27.6,
         29.2,
         26.0,
-        24.2
+        24.2,
+        26.2
       ],
-      "checkedAt": "2026-12-03T15:08:02Z"
+      "checkedAt": "2026-12-04T13:04:21Z"
     },
     {
       "id": "eu-fra",
