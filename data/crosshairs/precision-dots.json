@@ -1,7 +1,7 @@
 {
   "pack": "Precision Headshot Dots",
-  "revision": 139,
-  "updatedAt": "2026-11-27T16:08:37Z",
+  "revision": 140,
+  "updatedAt": "2026-11-29T07:38:08Z",
   "presets": [
     {
       "id": "magenta-pixel-dot",
@@ -48,12 +48,12 @@
       "color": "#38bdf8",
       "length": 2,
       "thickness": 1.5,
-      "gap": 5,
+      "gap": 4,
       "centerDot": true,
       "outline": true,
       "opacity": 0.95,
-      "cs2Console": "cl_crosshairsize 2; cl_crosshairthickness 1.5; cl_crosshairgap 2; cl_crosshairdot 1; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 56; cl_crosshaircolor_g 189; cl_crosshaircolor_b 248; cl_crosshairalpha 242",
-      "updatedAt": "2026-11-23T06:34:17Z"
+      "cs2Console": "cl_crosshairsize 2; cl_crosshairthickness 1.5; cl_crosshairgap 1; cl_crosshairdot 1; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 56; cl_crosshaircolor_g 189; cl_crosshaircolor_b 248; cl_crosshairalpha 242",
+      "updatedAt": "2026-11-29T07:38:08Z"
     }
   ]
 }
