@@ -1,8 +1,8 @@
 {
   "region": "global",
   "label": "Global Anycast Edge Probes",
-  "revision": 287,
-  "updatedAt": "2026-12-13T06:01:47Z",
+  "revision": 288,
+  "updatedAt": "2026-12-17T21:25:23.803Z",
   "endpoints": [
     {
       "id": "quad9-edge",
@@ -10,7 +10,7 @@
       "host": "9.9.9.9",
       "port": 443,
       "provider": "Quad9",
-      "baselineMs": 19.0,
+      "baselineMs": 19,
       "lastMeasuredMs": 18.1,
       "avgMeasuredMs": 17.8,
       "recentSamplesMs": [
@@ -21,7 +21,7 @@
         20.1,
         16.5,
         18.7,
-        18.0,
+        18,
         18.9,
         18.1
       ],
@@ -33,7 +33,7 @@
       "host": "store.steampowered.com",
       "port": 443,
       "provider": "Steam",
-      "baselineMs": 24.0,
+      "baselineMs": 24,
       "lastMeasuredMs": 24.6,
       "avgMeasuredMs": 23.2,
       "recentSamplesMs": [
@@ -56,17 +56,17 @@
       "host": "1.1.1.1",
       "port": 443,
       "provider": "Cloudflare",
-      "baselineMs": 12.0,
+      "baselineMs": 12,
       "lastMeasuredMs": 12.1,
       "avgMeasuredMs": 11.8,
       "recentSamplesMs": [
         9.6,
-        14.0,
+        14,
         11.9,
         10.9,
         12.8,
         11.8,
-        12.0,
+        12,
         11.8,
         10.9,
         12.1
@@ -79,22 +79,22 @@
       "host": "8.8.8.8",
       "port": 443,
       "provider": "Google",
-      "baselineMs": 15.0,
-      "lastMeasuredMs": 16.3,
-      "avgMeasuredMs": 14.8,
+      "baselineMs": 15,
+      "lastMeasuredMs": 16.2,
+      "avgMeasuredMs": 15.1,
       "recentSamplesMs": [
-        12.5,
         12.3,
         17.3,
         13.4,
-        16.0,
+        16,
         14.7,
         13.4,
-        17.0,
+        17,
         14.8,
-        16.3
+        16.3,
+        16.2
       ],
-      "checkedAt": "2026-12-12T17:46:38Z"
+      "checkedAt": "2026-12-17T21:25:23.803Z"
     }
   ]
 }
