@@ -4,14 +4,14 @@
   "engine": "Overwatch Engine",
   "yaw": 0.0066,
   "defaultFov": 103,
-  "revision": 83,
-  "updatedAt": "2026-12-13T07:48:24Z",
+  "revision": 84,
+  "updatedAt": "2026-12-17T20:45:44.371Z",
   "sensitivityTable": [
     {
       "key": "400dpi-43.5cm",
       "dpi": 400,
       "sensitivity": 7.9624,
-      "edpi": 3185.0,
+      "edpi": 3185,
       "cmPer360": 43.5,
       "inchesPer360": 17.13,
       "style": "Tactical Competitive",
@@ -82,7 +82,7 @@
       "dpi": 400,
       "sensitivity": 10.1872,
       "edpi": 4074.9,
-      "cmPer360": 34.0,
+      "cmPer360": 34,
       "inchesPer360": 13.39,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-06-17T11:54:43Z"
@@ -112,7 +112,7 @@
       "dpi": 400,
       "sensitivity": 12.8283,
       "edpi": 5131.3,
-      "cmPer360": 27.0,
+      "cmPer360": 27,
       "inchesPer360": 10.63,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-03-12T09:17:46Z"
@@ -151,7 +151,7 @@
       "key": "400dpi-20.9cm",
       "dpi": 400,
       "sensitivity": 16.5724,
-      "edpi": 6629.0,
+      "edpi": 6629,
       "cmPer360": 20.9,
       "inchesPer360": 8.23,
       "style": "High Tracking",
@@ -191,7 +191,7 @@
       "key": "800dpi-40.1cm",
       "dpi": 800,
       "sensitivity": 4.3187,
-      "edpi": 3455.0,
+      "edpi": 3455,
       "cmPer360": 40.1,
       "inchesPer360": 15.79,
       "style": "Tactical Competitive",
@@ -211,7 +211,7 @@
       "key": "800dpi-37.7cm",
       "dpi": 800,
       "sensitivity": 4.5937,
-      "edpi": 3675.0,
+      "edpi": 3675,
       "cmPer360": 37.7,
       "inchesPer360": 14.84,
       "style": "Hybrid All-Rounder",
@@ -261,7 +261,7 @@
       "key": "800dpi-34.2cm",
       "dpi": 800,
       "sensitivity": 5.0638,
-      "edpi": 4051.0,
+      "edpi": 4051,
       "cmPer360": 34.2,
       "inchesPer360": 13.46,
       "style": "Hybrid All-Rounder",
@@ -291,7 +291,7 @@
       "key": "800dpi-29.1cm",
       "dpi": 800,
       "sensitivity": 5.9513,
-      "edpi": 4761.0,
+      "edpi": 4761,
       "cmPer360": 29.1,
       "inchesPer360": 11.46,
       "style": "Hybrid All-Rounder",
@@ -302,7 +302,7 @@
       "dpi": 800,
       "sensitivity": 6.6608,
       "edpi": 5328.6,
-      "cmPer360": 26.0,
+      "cmPer360": 26,
       "inchesPer360": 10.24,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-07-25T12:22:38Z"
@@ -366,6 +366,16 @@
       "inchesPer360": 8.94,
       "style": "High Tracking",
       "verifiedAt": "2026-05-04T18:29:23Z"
+    },
+    {
+      "key": "3200dpi-34cm",
+      "dpi": 3200,
+      "sensitivity": 1.2734,
+      "edpi": 4074.9,
+      "cmPer360": 34,
+      "inchesPer360": 13.39,
+      "style": "Hybrid All-Rounder",
+      "verifiedAt": "2026-12-17T20:45:44.370Z"
     }
   ],
   "recommendedProfiles": [
@@ -381,7 +391,7 @@
       "dpi": 800,
       "sensitivity": 5.4119,
       "edpi": 4329.5,
-      "cmPer360": 32.0
+      "cmPer360": 32
     },
     {
       "label": "Fast Tracking",
