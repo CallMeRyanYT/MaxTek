@@ -4,7 +4,6 @@ Structured preset calibration and verification log maintained by the local sync 
 
 ## Recent Calibration Updates
 
-- `2026-11-08 14:12:00` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
 - `2026-11-09 10:52:28` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
 - `2026-11-09 15:52:44` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
 - `2026-11-09 20:10:26` **[crosshair]** — Reviewed gap, thickness, and outline legibility across bright and shadowed arenas.
@@ -64,3 +63,4 @@ Structured preset calibration and verification log maintained by the local sync 
 - `2026-12-17 20:47:49Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
 - `2026-12-18 21:01:26Z` **[network]** — Recorded local edge baseline latency at 8.4 ms to 1.1.1.1.
 - `2026-12-18 21:02:42Z` **[network]** — Recorded local edge baseline latency at 8.1 ms to 1.1.1.1.
+- `2026-12-18 21:03:10Z` **[network]** — Recorded local edge baseline latency at 9.1 ms to 1.1.1.1.
