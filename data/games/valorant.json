@@ -4,8 +4,8 @@
   "engine": "Unreal Engine 4",
   "yaw": 0.07,
   "defaultFov": 103,
-  "revision": 103,
-  "updatedAt": "2026-12-12T11:47:45Z",
+  "revision": 104,
+  "updatedAt": "2026-12-17T20:54:04.343Z",
   "sensitivityTable": [
     {
       "key": "400dpi-59.2cm",
@@ -21,7 +21,7 @@
       "key": "400dpi-59.1cm",
       "dpi": 400,
       "sensitivity": 0.5526,
-      "edpi": 221.0,
+      "edpi": 221,
       "cmPer360": 59.1,
       "inchesPer360": 23.27,
       "style": "Ultra-Low Arm Tactical",
@@ -141,8 +141,8 @@
       "key": "400dpi-39.0cm",
       "dpi": 400,
       "sensitivity": 0.8374,
-      "edpi": 335.0,
-      "cmPer360": 39.0,
+      "edpi": 335,
+      "cmPer360": 39,
       "inchesPer360": 15.35,
       "style": "Tactical Competitive",
       "verifiedAt": "2026-10-30T07:27:56Z"
@@ -272,7 +272,7 @@
       "dpi": 800,
       "sensitivity": 0.3629,
       "edpi": 290.3,
-      "cmPer360": 45.0,
+      "cmPer360": 45,
       "inchesPer360": 17.72,
       "style": "Tactical Competitive",
       "verifiedAt": "2026-09-27T17:59:32Z"
@@ -291,7 +291,7 @@
       "key": "800dpi-43.4cm",
       "dpi": 800,
       "sensitivity": 0.3762,
-      "edpi": 301.0,
+      "edpi": 301,
       "cmPer360": 43.4,
       "inchesPer360": 17.09,
       "style": "Tactical Competitive",
@@ -352,7 +352,7 @@
       "dpi": 800,
       "sensitivity": 0.4536,
       "edpi": 362.9,
-      "cmPer360": 36.0,
+      "cmPer360": 36,
       "inchesPer360": 14.17,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-03-16T18:18:06Z"
@@ -366,6 +366,16 @@
       "inchesPer360": 13.19,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-06-12T09:17:51Z"
+    },
+    {
+      "key": "3200dpi-28cm",
+      "dpi": 3200,
+      "sensitivity": 0.1458,
+      "edpi": 466.6,
+      "cmPer360": 28,
+      "inchesPer360": 11.02,
+      "style": "Hybrid All-Rounder",
+      "verifiedAt": "2026-12-17T20:54:04.343Z"
     }
   ],
   "recommendedProfiles": [
@@ -373,7 +383,7 @@
       "label": "Tactical Low",
       "dpi": 800,
       "sensitivity": 0.3013,
-      "edpi": 241.0,
+      "edpi": 241,
       "cmPer360": 54.2
     },
     {
@@ -381,7 +391,7 @@
       "dpi": 800,
       "sensitivity": 0.3711,
       "edpi": 296.9,
-      "cmPer360": 44.0
+      "cmPer360": 44
     },
     {
       "label": "Fast Tracking",
