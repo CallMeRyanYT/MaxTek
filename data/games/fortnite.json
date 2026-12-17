@@ -4,8 +4,8 @@
   "engine": "Unreal Engine 5",
   "yaw": 0.005555,
   "defaultFov": 80,
-  "revision": 91,
-  "updatedAt": "2026-12-12T10:43:41Z",
+  "revision": 92,
+  "updatedAt": "2026-12-17T20:43:07.621Z",
   "sensitivityTable": [
     {
       "key": "400dpi-40.6cm",
@@ -148,6 +148,16 @@
       "verifiedAt": "2026-10-16T12:26:05Z"
     },
     {
+      "key": "400dpi-32cm",
+      "dpi": 400,
+      "sensitivity": 12.86,
+      "edpi": 5144,
+      "cmPer360": 32,
+      "inchesPer360": 12.6,
+      "style": "Hybrid All-Rounder",
+      "verifiedAt": "2026-12-17T20:43:07.621Z"
+    },
+    {
       "key": "400dpi-31.6cm",
       "dpi": 400,
       "sensitivity": 13.0228,
@@ -172,7 +182,7 @@
       "dpi": 400,
       "sensitivity": 14.6972,
       "edpi": 5878.9,
-      "cmPer360": 28.0,
+      "cmPer360": 28,
       "inchesPer360": 11.02,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-10-18T13:23:41Z"
@@ -221,7 +231,7 @@
       "key": "400dpi-25.7cm",
       "dpi": 400,
       "sensitivity": 16.0125,
-      "edpi": 6405.0,
+      "edpi": 6405,
       "cmPer360": 25.7,
       "inchesPer360": 10.12,
       "style": "Hybrid All-Rounder",
@@ -231,7 +241,7 @@
       "key": "400dpi-25.6cm",
       "dpi": 400,
       "sensitivity": 16.075,
-      "edpi": 6430.0,
+      "edpi": 6430,
       "cmPer360": 25.6,
       "inchesPer360": 10.08,
       "style": "Hybrid All-Rounder",
@@ -242,7 +252,7 @@
       "dpi": 400,
       "sensitivity": 16.4608,
       "edpi": 6584.3,
-      "cmPer360": 25.0,
+      "cmPer360": 25,
       "inchesPer360": 9.84,
       "style": "Hybrid All-Rounder",
       "verifiedAt": "2026-12-06T15:19:14Z"
@@ -271,7 +281,7 @@
       "key": "400dpi-21.4cm",
       "dpi": 400,
       "sensitivity": 19.23,
-      "edpi": 7692.0,
+      "edpi": 7692,
       "cmPer360": 21.4,
       "inchesPer360": 8.43,
       "style": "High Tracking",
@@ -301,7 +311,7 @@
       "key": "400dpi-20.4cm",
       "dpi": 400,
       "sensitivity": 20.1726,
-      "edpi": 8069.0,
+      "edpi": 8069,
       "cmPer360": 20.4,
       "inchesPer360": 8.03,
       "style": "High Tracking",
@@ -374,14 +384,14 @@
       "dpi": 800,
       "sensitivity": 5.4148,
       "edpi": 4331.8,
-      "cmPer360": 38.0
+      "cmPer360": 38
     },
     {
       "label": "Balanced Competitive",
       "dpi": 800,
       "sensitivity": 6.6374,
       "edpi": 5309.9,
-      "cmPer360": 31.0
+      "cmPer360": 31
     },
     {
       "label": "Fast Tracking",
