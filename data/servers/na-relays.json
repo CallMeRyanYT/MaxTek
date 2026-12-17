@@ -1,8 +1,8 @@
 {
   "region": "na",
   "label": "North America Gaming Relays",
-  "revision": 308,
-  "updatedAt": "2026-12-13T07:19:58Z",
+  "revision": 309,
+  "updatedAt": "2026-12-17T20:55:58.149Z",
   "endpoints": [
     {
       "id": "na-dfw",
@@ -10,13 +10,13 @@
       "host": "dfw.edge.net",
       "port": 443,
       "provider": "US-South",
-      "baselineMs": 34.0,
+      "baselineMs": 34,
       "lastMeasuredMs": 33.6,
       "avgMeasuredMs": 34.6,
       "recentSamplesMs": [
         32.9,
-        36.0,
-        37.0,
+        36,
+        37,
         35.6,
         34.9,
         32.1,
@@ -33,8 +33,8 @@
       "host": "sjc.edge.net",
       "port": 443,
       "provider": "US-West",
-      "baselineMs": 42.0,
-      "lastMeasuredMs": 40.0,
+      "baselineMs": 42,
+      "lastMeasuredMs": 40,
       "avgMeasuredMs": 41.3,
       "recentSamplesMs": [
         39.5,
@@ -44,9 +44,9 @@
         40.1,
         39.7,
         42.2,
-        43.0,
+        43,
         42.5,
-        40.0
+        40
       ],
       "checkedAt": "2026-12-13T07:19:58Z"
     },
@@ -56,13 +56,13 @@
       "host": "ord.edge.net",
       "port": 443,
       "provider": "US-Central",
-      "baselineMs": 28.0,
+      "baselineMs": 28,
       "lastMeasuredMs": 27.4,
       "avgMeasuredMs": 28.4,
       "recentSamplesMs": [
         30.8,
         31.2,
-        27.0,
+        27,
         27.2,
         25.3,
         29.8,
@@ -79,7 +79,7 @@
       "host": "sea.valve.net",
       "port": 443,
       "provider": "PNW Relay",
-      "baselineMs": 45.0,
+      "baselineMs": 45,
       "lastMeasuredMs": 46.9,
       "avgMeasuredMs": 45.2,
       "recentSamplesMs": [
@@ -102,11 +102,10 @@
       "host": "iad.cloudflare.net",
       "port": 443,
       "provider": "US-East Core",
-      "baselineMs": 22.0,
-      "lastMeasuredMs": 25.2,
-      "avgMeasuredMs": 23.3,
+      "baselineMs": 22,
+      "lastMeasuredMs": 22.3,
+      "avgMeasuredMs": 23,
       "recentSamplesMs": [
-        24.5,
         23.5,
         21.4,
         22.4,
@@ -115,9 +114,10 @@
         19.2,
         25.1,
         24.9,
-        25.2
+        25.2,
+        22.3
       ],
-      "checkedAt": "2026-12-06T11:04:52Z"
+      "checkedAt": "2026-12-17T20:55:58.149Z"
     }
   ]
 }
