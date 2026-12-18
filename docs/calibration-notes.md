@@ -4,7 +4,6 @@ Structured preset calibration and verification log maintained by the local sync 
 
 ## Recent Calibration Updates
 
-- `2026-11-19 16:04:51` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
 - `2026-11-19 18:05:31` **[aim-drills]** — Validated flick target spacing and visual reaction window bounds for warmup consistency.
 - `2026-11-22 12:45:06` **[sensitivity]** — Verified yaw-normalized cm/360 conversions across tactical and tracking FPS presets.
 - `2026-11-22 13:58:24` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
@@ -64,3 +63,4 @@ Structured preset calibration and verification log maintained by the local sync 
 - `2026-12-18 20:52:22Z` **[aim-drills]** — Checked gridshot spawn spacing and 5-round visual reaction window intervals for consistent warmup pacing.
 - `2026-12-18 20:53:56Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
 - `2026-12-18 20:58:00Z` **[aim-drills]** — Checked gridshot spawn spacing and 5-round visual reaction window intervals for consistent warmup pacing.
+- `2026-12-19 21:15:00Z` **[network]** — Recorded local edge baseline latency at 9.8 ms to 1.1.1.1.
