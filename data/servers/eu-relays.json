@@ -1,8 +1,8 @@
 {
   "region": "eu",
   "label": "Europe Gaming Relays",
-  "revision": 278,
-  "updatedAt": "2026-12-18T22:44:03.923Z",
+  "revision": 279,
+  "updatedAt": "2026-12-18T23:02:35.609Z",
   "endpoints": [
     {
       "id": "eu-sto",
@@ -11,10 +11,9 @@
       "port": 443,
       "provider": "Nordic Relay",
       "baselineMs": 31,
-      "lastMeasuredMs": 31.5,
-      "avgMeasuredMs": 31.5,
+      "lastMeasuredMs": 30.1,
+      "avgMeasuredMs": 31.2,
       "recentSamplesMs": [
-        33.7,
         29.1,
         33.7,
         30.7,
@@ -23,9 +22,10 @@
         29.4,
         30.8,
         31.1,
-        31.5
+        31.5,
+        30.1
       ],
-      "checkedAt": "2026-12-18T22:44:03.923Z"
+      "checkedAt": "2026-12-18T23:02:35.609Z"
     },
     {
       "id": "eu-par",
