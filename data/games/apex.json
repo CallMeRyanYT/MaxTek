@@ -4,8 +4,8 @@
   "engine": "Source",
   "yaw": 0.022,
   "defaultFov": 110,
-  "revision": 85,
-  "updatedAt": "2026-12-18T19:24:33.596Z",
+  "revision": 86,
+  "updatedAt": "2026-12-18T20:34:39.388Z",
   "sensitivityTable": [
     {
       "key": "400dpi-44.6cm",
@@ -405,7 +405,7 @@
       "cmPer360": 28,
       "inchesPer360": 11.02,
       "style": "Hybrid All-Rounder",
-      "verifiedAt": "2026-12-17T21:16:11.584Z"
+      "verifiedAt": "2026-12-18T20:34:39.388Z"
     },
     {
       "key": "3200dpi-24cm",
