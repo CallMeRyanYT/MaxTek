@@ -1,8 +1,8 @@
 {
   "mode": "microflick",
   "name": "Micro-Correction Target Drill",
-  "revision": 127,
-  "updatedAt": "2026-12-18T20:56:30.800Z",
+  "revision": 128,
+  "updatedAt": "2026-12-18T20:57:17.832Z",
   "difficultyProfiles": {
     "precision": {
       "durationSec": 45,
@@ -15,10 +15,10 @@
     "ranked": {
       "durationSec": 45,
       "targetCount": 4,
-      "targetRadiusPx": 15,
-      "minSpacingPx": 42,
-      "spawnDelayMs": 60,
-      "calibratedAt": "2026-12-18T20:33:43.352Z"
+      "targetRadiusPx": 17,
+      "minSpacingPx": 46,
+      "spawnDelayMs": 75,
+      "calibratedAt": "2026-12-18T20:57:17.832Z"
     },
     "radiant": {
       "durationSec": 45,
