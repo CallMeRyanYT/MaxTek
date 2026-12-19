@@ -4,7 +4,6 @@ Structured preset calibration and verification log maintained by the local sync 
 
 ## Recent Calibration Updates
 
-- `2026-12-13 11:19:23` **[servers]** — Audited regional TCP handshake baselines and jitter limits across EU, NA, and APAC relays.
 - `2026-12-17 20:40:42Z` **[network]** — Recorded local edge baseline latency at 11.6 ms to 1.1.1.1.
 - `2026-12-17 20:42:14Z` **[network]** — Recorded local edge baseline latency at 16.8 ms to 1.1.1.1.
 - `2026-12-17 20:46:33Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
@@ -64,3 +63,4 @@ Structured preset calibration and verification log maintained by the local sync 
 - `2026-12-19 16:26:59Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
 - `2026-12-19 16:30:18Z` **[crosshair]** — Reviewed center-gap contrast and dark-outline legibility across bright and shadowed map geometry.
 - `2026-12-19 16:31:08Z` **[network]** — Recorded local edge baseline latency at 6 ms to 1.1.1.1.
+- `2026-12-19 16:32:25Z` **[network]** — Recorded local edge baseline latency at 7.8 ms to 1.1.1.1.
