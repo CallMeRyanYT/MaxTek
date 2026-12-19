@@ -1,8 +1,8 @@
 {
   "region": "global",
   "label": "Global Anycast Edge Probes",
-  "revision": 312,
-  "updatedAt": "2026-12-19T15:15:54.419Z",
+  "revision": 313,
+  "updatedAt": "2026-12-19T15:23:50.266Z",
   "endpoints": [
     {
       "id": "quad9-edge",
@@ -34,10 +34,9 @@
       "port": 443,
       "provider": "Steam",
       "baselineMs": 24,
-      "lastMeasuredMs": 25.5,
-      "avgMeasuredMs": 23.7,
+      "lastMeasuredMs": 23,
+      "avgMeasuredMs": 23.8,
       "recentSamplesMs": [
-        21.6,
         22.5,
         21.9,
         23.5,
@@ -46,9 +45,10 @@
         24.6,
         25.8,
         22.2,
-        25.5
+        25.5,
+        23
       ],
-      "checkedAt": "2026-12-18T23:17:34.340Z"
+      "checkedAt": "2026-12-19T15:23:50.266Z"
     },
     {
       "id": "cf-anycast",
