@@ -1,8 +1,8 @@
 {
   "mode": "reaction",
   "name": "5-Round Visual Reflex Drill",
-  "revision": 137,
-  "updatedAt": "2026-12-19T16:57:27.314Z",
+  "revision": 138,
+  "updatedAt": "2026-12-19T17:11:59.715Z",
   "difficultyProfiles": {
     "pro": {
       "rounds": 5,
@@ -22,11 +22,11 @@
     },
     "competitive": {
       "rounds": 5,
-      "minWaitMs": 1309,
-      "maxWaitMs": 3480,
+      "minWaitMs": 1578,
+      "maxWaitMs": 3686,
       "falseStartPenaltyMs": 150,
       "targetAvgMs": 205,
-      "calibratedAt": "2026-12-19T16:57:27.314Z"
+      "calibratedAt": "2026-12-19T17:11:59.715Z"
     }
   }
 }
