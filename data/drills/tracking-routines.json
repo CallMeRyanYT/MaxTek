@@ -1,16 +1,16 @@
 {
   "mode": "tracking",
   "name": "Smooth Horizontal Strafe Tracking",
-  "revision": 126,
-  "updatedAt": "2026-12-19T16:26:11.682Z",
+  "revision": 127,
+  "updatedAt": "2026-12-19T16:35:42.397Z",
   "difficultyProfiles": {
     "smooth": {
       "durationSec": 60,
       "targetRadiusPx": 22,
-      "strafeSpeedPxPerSec": 275,
+      "strafeSpeedPxPerSec": 279,
       "directionFlipMinMs": 509,
       "directionFlipMaxMs": 1200,
-      "calibratedAt": "2026-12-18T23:03:33.419Z"
+      "calibratedAt": "2026-12-19T16:35:42.397Z"
     },
     "apex": {
       "durationSec": 60,
