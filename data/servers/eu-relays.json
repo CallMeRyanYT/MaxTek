@@ -1,8 +1,8 @@
 {
   "region": "eu",
   "label": "Europe Gaming Relays",
-  "revision": 284,
-  "updatedAt": "2026-12-19T15:36:11.594Z",
+  "revision": 285,
+  "updatedAt": "2026-12-19T16:00:11.035Z",
   "endpoints": [
     {
       "id": "eu-sto",
@@ -83,7 +83,6 @@
       "lastMeasuredMs": 25.6,
       "avgMeasuredMs": 26.7,
       "recentSamplesMs": [
-        26,
         24.2,
         26.2,
         29.7,
@@ -92,9 +91,10 @@
         28.1,
         25.8,
         25.7,
+        25.6,
         25.6
       ],
-      "checkedAt": "2026-12-18T23:16:17.977Z"
+      "checkedAt": "2026-12-19T16:00:11.035Z"
     },
     {
       "id": "eu-fra",
