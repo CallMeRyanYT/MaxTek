@@ -4,7 +4,6 @@ Structured preset calibration and verification log maintained by the local sync 
 
 ## Recent Calibration Updates
 
-- `2026-12-19 17:46:27Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
 - `2026-12-19 17:47:16Z` **[aim-drills]** — Checked gridshot spawn spacing and 5-round visual reaction window intervals for consistent warmup pacing.
 - `2026-12-19 17:49:26Z` **[network]** — Recorded local edge baseline latency at 11.7 ms to 1.1.1.1.
 - `2026-12-19 17:53:23Z` **[aim-drills]** — Checked gridshot spawn spacing and 5-round visual reaction window intervals for consistent warmup pacing.
@@ -64,3 +63,4 @@ Structured preset calibration and verification log maintained by the local sync 
 - `2026-12-21 18:07:39Z` **[crosshair]** — Reviewed center-gap contrast and dark-outline legibility across bright and shadowed map geometry.
 - `2026-12-21 18:07:51Z` **[network]** — Recorded local edge baseline latency at 11.7 ms to 1.1.1.1.
 - `2026-12-21 18:08:01Z` **[network]** — Recorded local edge baseline latency at 12.3 ms to 1.1.1.1.
+- `2026-12-21 18:08:02Z` **[aim-drills]** — Checked gridshot spawn spacing and 5-round visual reaction window intervals for consistent warmup pacing.
