@@ -4,7 +4,6 @@ Structured preset calibration and verification log maintained by the local sync 
 
 ## Recent Calibration Updates
 
-- `2026-12-20 00:17:14Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
 - `2026-12-20 00:26:21Z` **[crosshair]** — Reviewed center-gap contrast and dark-outline legibility across bright and shadowed map geometry.
 - `2026-12-20 00:26:56Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
 - `2026-12-20 00:31:39Z` **[network]** — Recorded local edge baseline latency at 10.5 ms to 1.1.1.1.
@@ -64,3 +63,4 @@ Structured preset calibration and verification log maintained by the local sync 
 - `2026-12-21 18:10:09Z` **[network]** — Recorded local edge baseline latency at 23.4 ms to 1.1.1.1.
 - `2026-12-21 18:10:23Z` **[crosshair]** — Reviewed center-gap contrast and dark-outline legibility across bright and shadowed map geometry.
 - `2026-12-21 18:10:25Z` **[network]** — Recorded local edge baseline latency at 12.7 ms to 1.1.1.1.
+- `2026-12-21 18:10:26Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
