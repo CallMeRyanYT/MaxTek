@@ -4,8 +4,8 @@
   "engine": "Unreal Engine 5",
   "yaw": 0.0175,
   "defaultFov": 103,
-  "revision": 158,
-  "updatedAt": "2026-12-22T21:37:49.463Z",
+  "revision": 159,
+  "updatedAt": "2026-12-22T22:20:14.350Z",
   "sensitivityTable": [
     {
       "key": "400dpi-41.6cm",
@@ -455,7 +455,7 @@
       "cmPer360": 38,
       "inchesPer360": 14.96,
       "style": "Tactical Competitive",
-      "verifiedAt": "2026-12-22T21:37:49.463Z"
+      "verifiedAt": "2026-12-22T22:20:14.350Z"
     },
     {
       "key": "1600dpi-32cm",
