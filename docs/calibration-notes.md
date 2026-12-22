@@ -4,7 +4,6 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 
 ## Recent Calibration Updates
 
-- `2026-12-21 18:12:58Z` **[crosshair]** — Reviewed center-gap contrast and dark-outline legibility across bright and shadowed map geometry.
 - `2026-12-21 18:13:05Z` **[crosshair]** — Reviewed center-gap contrast and dark-outline legibility across bright and shadowed map geometry.
 - `2026-12-21 18:13:19Z` **[crosshair]** — Reviewed center-gap contrast and dark-outline legibility across bright and shadowed map geometry.
 - `2026-12-21 18:13:23Z` **[network]** — Recorded local edge baseline latency at 11 ms to 1.1.1.1.
@@ -64,3 +63,4 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 - `2026-12-22 17:59:16Z` **[crosshair]** — Reviewed center-gap contrast and dark-outline legibility across bright and shadowed map geometry.
 - `2026-12-22 18:34:20Z` **[network]** — Validated multi-region relay host lists and port 443 handshake timing baselines.
 - `2026-12-22 18:35:45Z` **[network]** — Recorded local edge baseline latency at 12.2 ms to 1.1.1.1.
+- `2026-12-22 18:37:44Z` **[network]** — Recorded local edge baseline latency at 17.7 ms to 1.1.1.1.
