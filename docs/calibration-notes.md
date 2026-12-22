@@ -1,6 +1,6 @@
 # MaxTek Calibration Notes
 
-Structured preset calibration and verification log maintained by the local sync plugin.
+Structured preset calibration and verification notes for games, crosshairs, aim drills, and regional relays.
 
 ## Recent Calibration Updates
 

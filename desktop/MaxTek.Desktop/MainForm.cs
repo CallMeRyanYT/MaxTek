@@ -31,6 +31,11 @@ internal sealed class MainForm : Form
     private readonly NotifyIcon _trayIcon = new();
 
     private bool _allowClose;
+    private bool _hasShownOnce;
+    private bool _engineStarted;
+    private bool _webViewStarted;
+    private string? _serverUrl;
+    private ToolStripMenuItem? _startupMenuItem;
 
     public MainForm(bool smokeTest = false, bool startMinimized = false)
     {
@@ -60,6 +65,19 @@ internal sealed class MainForm : Form
 
         Load += OnFormLoadAsync;
         FormClosing += OnFormClosing;
+    }
+
+    protected override void SetVisibleCore(bool value)
+    {
+        if (_startMinimized && !_hasShownOnce && value)
+        {
+            if (!IsHandleCreated)
+                CreateHandle();
+            base.SetVisibleCore(false);
+            BeginInvoke(() => _ = EnsureEngineStartedAsync());
+            return;
+        }
+        base.SetVisibleCore(value);
     }
 
     protected override void OnHandleCreated(EventArgs e)
@@ -163,6 +181,30 @@ internal sealed class MainForm : Form
         var menu = new ContextMenuStrip();
         menu.Items.Add("Open MaxTek", null, (_, _) => RestoreWindow());
         menu.Items.Add(new ToolStripSeparator());
+
+        _startupMenuItem = new ToolStripMenuItem("Start with Windows (Minimized)")
+        {
+            Checked = WindowsStartup.IsEnabled()
+        };
+        _startupMenuItem.Click += (_, _) =>
+        {
+            var wantEnabled = !WindowsStartup.IsEnabled();
+            WindowsStartup.SetEnabled(wantEnabled);
+            var actual = WindowsStartup.IsEnabled();
+            _startupMenuItem.Checked = actual;
+            if (_state != null)
+            {
+                _state.Settings.StartWithWindows = actual;
+                _state.SaveSettings();
+            }
+        };
+        menu.Items.Add(_startupMenuItem);
+        menu.Opening += (_, _) =>
+        {
+            if (_startupMenuItem != null)
+                _startupMenuItem.Checked = WindowsStartup.IsEnabled();
+        };
+
         menu.Items.Add("Check for Updates", null, async (_, _) =>
         {
             if (_updater == null) return;
@@ -196,10 +238,12 @@ internal sealed class MainForm : Form
 
     private void RestoreWindow()
     {
+        _hasShownOnce = true;
         ShowInTaskbar = true;
         Show();
         WindowState = FormWindowState.Normal;
         Activate();
+        _ = EnsureWebViewInitializedAsync();
     }
 
     private void ExitApp()
@@ -208,6 +252,7 @@ internal sealed class MainForm : Form
         _trayIcon.Visible = false;
         DisposeEngine();
         Close();
+        Application.Exit();
     }
 
     private void DisposeEngine()
@@ -227,6 +272,16 @@ internal sealed class MainForm : Form
 
     private async void OnFormLoadAsync(object? sender, EventArgs e)
     {
+        await EnsureEngineStartedAsync();
+        if (!_startMinimized || _hasShownOnce)
+            await EnsureWebViewInitializedAsync();
+    }
+
+    private async Task EnsureEngineStartedAsync()
+    {
+        if (_engineStarted) return;
+        _engineStarted = true;
+
         try
         {
             _splashStatus.Text = "Starting local hardware monitor & Gaming Hub...";
@@ -235,15 +290,21 @@ internal sealed class MainForm : Form
             _pluginLoader = new PluginLoader(_state);
             _updater = new AutoUpdater(_state, () => BeginInvoke(ExitApp));
             _server = new EmbeddedServer(_state, _telemetry, _pluginLoader, _updater, PickFolderOnUiThreadAsync);
-            var url = _server.Start();
+            _serverUrl = _server.Start();
 
             // Optionally load plugins from %APPDATA%\MaxTek\plugins\ (no-op if missing or empty)
-            _pluginLoader.DiscoverAndStart(url);
+            _pluginLoader.DiscoverAndStart(_serverUrl);
 
             if (!_smokeTest)
             {
-                if (_startMinimized)
-                    Hide();
+                if (_state.Settings.StartWithWindows)
+                {
+                    WindowsStartup.SetEnabled(true);
+                }
+                if (_startupMenuItem != null)
+                {
+                    _startupMenuItem.Checked = WindowsStartup.IsEnabled();
+                }
 
                 // Silently check for newer GitHub Releases 3s after launch and every 30 min while running
                 // (updates in-app banner & header button via SSE; zero tray balloon spam)
@@ -268,6 +329,58 @@ internal sealed class MainForm : Form
                 }, bgCt);
             }
 
+            if (!_startMinimized || _hasShownOnce)
+                await EnsureWebViewInitializedAsync();
+        }
+        catch (Exception ex)
+        {
+            if (_smokeTest)
+            {
+                File.WriteAllText(Path.Combine(Path.GetTempPath(), "maxtek-smoke-result.txt"), $"EX: {ex}");
+                Environment.ExitCode = 1;
+                ExitApp();
+                return;
+            }
+
+            if (_startMinimized && !_hasShownOnce)
+            {
+                try
+                {
+                    var logDir = Path.Combine(
+                        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                        "MaxTek");
+                    Directory.CreateDirectory(logDir);
+                    File.WriteAllText(Path.Combine(logDir, "startup-error.log"), $"{DateTimeOffset.Now:O}\n{ex}");
+                }
+                catch { }
+                ExitApp();
+                return;
+            }
+
+            _splashStatus.Text = "Startup failed — see error dialog.";
+            MessageBox.Show(
+                this,
+                $"MaxTek could not start:\n\n{ex.Message}",
+                "MaxTek Startup Error",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+            ExitApp();
+        }
+    }
+
+    private async Task EnsureWebViewInitializedAsync()
+    {
+        if (_webViewStarted) return;
+        if (!_engineStarted)
+            await EnsureEngineStartedAsync();
+        if (_state == null || string.IsNullOrEmpty(_serverUrl) || _webViewStarted)
+            return;
+
+        _webViewStarted = true;
+        var url = _serverUrl;
+
+        try
+        {
             _splashStatus.Text = "Initializing Edge WebView2 HUD...";
             var userDataDir = _smokeTest
                 ? Path.Combine(Path.GetTempPath(), $"MaxTek-Smoke-WV2-{Environment.ProcessId}")
@@ -310,6 +423,7 @@ internal sealed class MainForm : Form
         }
         catch (Exception ex)
         {
+            _webViewStarted = false;
             if (_smokeTest)
             {
                 File.WriteAllText(Path.Combine(Path.GetTempPath(), "maxtek-smoke-result.txt"), $"EX: {ex}");
@@ -321,11 +435,10 @@ internal sealed class MainForm : Form
             _splashStatus.Text = "Startup failed — see error dialog.";
             MessageBox.Show(
                 this,
-                $"MaxTek could not start:\n\n{ex.Message}",
-                "MaxTek Startup Error",
+                $"MaxTek could not initialize UI:\n\n{ex.Message}",
+                "MaxTek UI Error",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
-            ExitApp();
         }
     }
 
