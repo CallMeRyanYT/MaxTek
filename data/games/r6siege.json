@@ -4,8 +4,8 @@
   "engine": "AnvilNext",
   "yaw": 0.005729578,
   "defaultFov": 90,
-  "revision": 150,
-  "updatedAt": "2026-12-22T19:27:38.460Z",
+  "revision": 151,
+  "updatedAt": "2026-12-22T19:45:13.862Z",
   "sensitivityTable": [
     {
       "key": "400dpi-55.5cm",
@@ -415,7 +415,7 @@
       "cmPer360": 50,
       "inchesPer360": 19.69,
       "style": "Tactical Competitive",
-      "verifiedAt": "2026-12-21T18:08:55.182Z"
+      "verifiedAt": "2026-12-22T19:45:13.862Z"
     },
     {
       "key": "800dpi-44cm",
