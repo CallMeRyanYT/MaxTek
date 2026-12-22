@@ -1,8 +1,8 @@
 {
   "region": "na",
   "label": "North America Gaming Relays",
-  "revision": 422,
-  "updatedAt": "2026-12-22T19:44:48.048Z",
+  "revision": 423,
+  "updatedAt": "2026-12-22T20:00:51.879Z",
   "endpoints": [
     {
       "id": "na-dfw",
@@ -103,10 +103,9 @@
       "port": 443,
       "provider": "US-East Core",
       "baselineMs": 22,
-      "lastMeasuredMs": 22.2,
-      "avgMeasuredMs": 22.4,
+      "lastMeasuredMs": 20.3,
+      "avgMeasuredMs": 22.2,
       "recentSamplesMs": [
-        22.6,
         21.7,
         23.9,
         23.7,
@@ -115,9 +114,10 @@
         22.2,
         23.5,
         21.7,
-        22.2
+        22.2,
+        20.3
       ],
-      "checkedAt": "2026-12-22T19:34:23.303Z"
+      "checkedAt": "2026-12-22T20:00:51.879Z"
     }
   ]
 }
