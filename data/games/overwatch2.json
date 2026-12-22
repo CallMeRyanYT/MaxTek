@@ -4,8 +4,8 @@
   "engine": "Overwatch Engine",
   "yaw": 0.0066,
   "defaultFov": 103,
-  "revision": 138,
-  "updatedAt": "2026-12-22T21:24:17.763Z",
+  "revision": 139,
+  "updatedAt": "2026-12-22T22:29:53.291Z",
   "sensitivityTable": [
     {
       "key": "400dpi-43.5cm",
@@ -555,7 +555,7 @@
       "cmPer360": 26,
       "inchesPer360": 10.24,
       "style": "Hybrid All-Rounder",
-      "verifiedAt": "2026-12-21T18:07:43.488Z"
+      "verifiedAt": "2026-12-22T22:29:53.291Z"
     },
     {
       "key": "3200dpi-22cm",
