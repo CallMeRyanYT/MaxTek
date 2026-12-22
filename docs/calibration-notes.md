@@ -4,7 +4,6 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 
 ## Recent Calibration Updates
 
-- `2026-12-22 13:06:48Z` **[network]** — Reviewed rolling ping average window behavior for EU, NA, and global edge relays.
 - `2026-12-22 13:11:15Z` **[network]** — Reviewed rolling ping average window behavior for EU, NA, and global edge relays.
 - `2026-12-22 13:17:06Z` **[sensitivity]** — Validated 360° turn distance tables against common low, mid, and high eDPI presets.
 - `2026-12-22 13:31:53Z` **[network]** — Validated multi-region relay host lists and port 443 handshake timing baselines.
@@ -64,3 +63,4 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 - `2026-12-22 20:18:55Z` **[network]** — Validated multi-region relay host lists and port 443 handshake timing baselines.
 - `2026-12-22 20:23:12Z` **[aim-drills]** — Verified strafe-tracking direction flip bounds for smooth and reactive aim routines.
 - `2026-12-22 20:26:31Z` **[network]** — Recorded local edge baseline latency at 6.8 ms to 1.1.1.1.
+- `2026-12-22 20:43:53Z` **[network]** — Validated multi-region relay host lists and port 443 handshake timing baselines.
