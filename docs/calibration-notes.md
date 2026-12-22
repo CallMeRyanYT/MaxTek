@@ -4,7 +4,6 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 
 ## Recent Calibration Updates
 
-- `2026-12-22 15:05:49Z` **[network]** — Recorded local edge baseline latency at 12.2 ms to 1.1.1.1.
 - `2026-12-22 15:07:02Z` **[aim-drills]** — Verified strafe-tracking direction flip bounds for smooth and reactive aim routines.
 - `2026-12-22 15:27:09Z` **[crosshair]** — Reviewed center-gap contrast and dark-outline legibility across bright and shadowed map geometry.
 - `2026-12-22 15:40:59Z` **[aim-drills]** — Checked gridshot spawn spacing and 5-round visual reaction window intervals for consistent warmup pacing.
@@ -64,3 +63,4 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 - `2026-12-23 21:39:54Z` **[aim-drills]** — Checked gridshot spawn spacing and 5-round visual reaction window intervals for consistent warmup pacing.
 - `2026-12-23 21:45:50Z` **[network]** — Validated multi-region relay host lists and port 443 handshake timing baselines.
 - `2026-12-23 21:48:10Z` **[sensitivity]** — Validated 360° turn distance tables against common low, mid, and high eDPI presets.
+- `2026-12-23 21:59:03Z` **[crosshair]** — Verified color luminance separation on cyan, emerald, and crimson crosshair profiles.
