@@ -1,8 +1,8 @@
 {
   "region": "eu",
   "label": "Europe Gaming Relays",
-  "revision": 334,
-  "updatedAt": "2026-12-22T12:44:48.749Z",
+  "revision": 335,
+  "updatedAt": "2026-12-22T12:47:43.491Z",
   "endpoints": [
     {
       "id": "eu-sto",
@@ -103,10 +103,9 @@
       "port": 443,
       "provider": "DE-CIX Edge",
       "baselineMs": 18,
-      "lastMeasuredMs": 18.6,
-      "avgMeasuredMs": 18.7,
+      "lastMeasuredMs": 16.5,
+      "avgMeasuredMs": 18.5,
       "recentSamplesMs": [
-        18.5,
         18.3,
         17.8,
         19.6,
@@ -115,9 +114,10 @@
         19.4,
         18.1,
         20,
-        18.6
+        18.6,
+        16.5
       ],
-      "checkedAt": "2026-12-21T18:11:41.122Z"
+      "checkedAt": "2026-12-22T12:47:43.491Z"
     },
     {
       "id": "eu-ams",
