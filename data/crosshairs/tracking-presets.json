@@ -1,7 +1,7 @@
 {
   "pack": "High-Visibility Tracking Crosshairs",
-  "revision": 224,
-  "updatedAt": "2026-12-22T16:09:34.692Z",
+  "revision": 225,
+  "updatedAt": "2026-12-22T16:36:21.225Z",
   "presets": [
     {
       "id": "open-halo-cyan",
@@ -22,12 +22,12 @@
       "color": "#fb7185",
       "length": 6,
       "thickness": 2,
-      "gap": 3,
+      "gap": 5,
       "centerDot": false,
       "outline": true,
       "opacity": 1,
-      "cs2Console": "cl_crosshairsize 6; cl_crosshairthickness 2; cl_crosshairgap 0; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 251; cl_crosshaircolor_g 113; cl_crosshaircolor_b 133; cl_crosshairalpha 255",
-      "updatedAt": "2026-12-22T15:26:46.691Z"
+      "cs2Console": "cl_crosshairsize 6; cl_crosshairthickness 2; cl_crosshairgap 2; cl_crosshairdot 0; cl_crosshair_drawoutline 1; cl_crosshaircolor 5; cl_crosshaircolor_r 251; cl_crosshaircolor_g 113; cl_crosshaircolor_b 133; cl_crosshairalpha 255",
+      "updatedAt": "2026-12-22T16:36:21.225Z"
     },
     {
       "id": "lime-open-gap",
