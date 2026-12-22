@@ -4,8 +4,8 @@
   "engine": "IW Engine",
   "yaw": 0.0066,
   "defaultFov": 120,
-  "revision": 170,
-  "updatedAt": "2026-12-22T21:40:48.831Z",
+  "revision": 171,
+  "updatedAt": "2026-12-22T21:48:43.206Z",
   "sensitivityTable": [
     {
       "key": "400dpi-42.0cm",
@@ -285,7 +285,7 @@
       "cmPer360": 28,
       "inchesPer360": 11.02,
       "style": "Hybrid All-Rounder",
-      "verifiedAt": "2026-12-22T14:55:47.234Z"
+      "verifiedAt": "2026-12-22T21:48:43.206Z"
     },
     {
       "key": "400dpi-27.9cm",
