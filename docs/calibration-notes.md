@@ -4,7 +4,6 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 
 ## Recent Calibration Updates
 
-- `2026-12-21 18:08:47Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
 - `2026-12-21 18:08:50Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
 - `2026-12-21 18:09:00Z` **[crosshair]** — Reviewed center-gap contrast and dark-outline legibility across bright and shadowed map geometry.
 - `2026-12-21 18:09:04Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
@@ -64,3 +63,4 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 - `2026-12-22 13:44:33Z` **[network]** — Recorded local edge baseline latency at 8.6 ms to 1.1.1.1.
 - `2026-12-22 13:50:57Z` **[network]** — Recorded local edge baseline latency at 7.6 ms to 1.1.1.1.
 - `2026-12-22 14:02:55Z` **[aim-drills]** — Verified strafe-tracking direction flip bounds for smooth and reactive aim routines.
+- `2026-12-22 14:51:55Z` **[aim-drills]** — Reviewed target radius scaling and minimum spawn separation across flick and micro-correction drills.
