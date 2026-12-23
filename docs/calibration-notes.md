@@ -4,7 +4,6 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 
 ## Recent Calibration Updates
 
-- `2026-12-23 08:21:45Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
 - `2026-12-23 08:23:41Z` **[crosshair]** — Reviewed center-gap contrast and dark-outline legibility across bright and shadowed map geometry.
 - `2026-12-23 08:25:12Z` **[network]** — Recorded local edge baseline latency at 17 ms to 1.1.1.1.
 - `2026-12-23 08:26:03Z` **[network]** — Validated multi-region relay host lists and port 443 handshake timing baselines.
@@ -64,3 +63,4 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 - `2026-12-23 16:32:48Z` **[aim-drills]** — Checked gridshot spawn spacing and 5-round visual reaction window intervals for consistent warmup pacing.
 - `2026-12-23 16:38:19Z` **[network]** — Recorded local edge baseline latency at 10.1 ms to 1.1.1.1.
 - `2026-12-23 16:42:14Z` **[network]** — Reviewed rolling ping average window behavior for EU, NA, and global edge relays.
+- `2026-12-23 16:42:55Z` **[crosshair]** — Verified color luminance separation on cyan, emerald, and crimson crosshair profiles.
