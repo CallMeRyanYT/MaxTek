@@ -4,7 +4,6 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 
 ## Recent Calibration Updates
 
-- `2026-12-22 17:58:09Z` **[sensitivity]** — Validated 360° turn distance tables against common low, mid, and high eDPI presets.
 - `2026-12-22 17:59:16Z` **[crosshair]** — Reviewed center-gap contrast and dark-outline legibility across bright and shadowed map geometry.
 - `2026-12-22 18:34:20Z` **[network]** — Validated multi-region relay host lists and port 443 handshake timing baselines.
 - `2026-12-22 18:35:45Z` **[network]** — Recorded local edge baseline latency at 12.2 ms to 1.1.1.1.
@@ -64,3 +63,4 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 - `2026-12-23 08:43:29Z` **[network]** — Validated multi-region relay host lists and port 443 handshake timing baselines.
 - `2026-12-23 08:45:10Z` **[aim-drills]** — Checked gridshot spawn spacing and 5-round visual reaction window intervals for consistent warmup pacing.
 - `2026-12-23 08:49:34Z` **[sensitivity]** — Cross-checked ADS and hipfire scaling ratios across Source 2 and Unreal Engine titles.
+- `2026-12-23 08:54:15Z` **[aim-drills]** — Reviewed target radius scaling and minimum spawn separation across flick and micro-correction drills.
