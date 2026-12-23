@@ -4,8 +4,8 @@
   "engine": "Source",
   "yaw": 0.022,
   "defaultFov": 110,
-  "revision": 137,
-  "updatedAt": "2026-12-23T09:21:58.954Z",
+  "revision": 138,
+  "updatedAt": "2026-12-23T09:31:25.279Z",
   "sensitivityTable": [
     {
       "key": "400dpi-44.6cm",
@@ -256,6 +256,16 @@
       "inchesPer360": 16.54,
       "style": "Tactical Competitive",
       "verifiedAt": "2026-12-01T10:21:41Z"
+    },
+    {
+      "key": "800dpi-42cm",
+      "dpi": 800,
+      "sensitivity": 1.237,
+      "edpi": 989.6,
+      "cmPer360": 42,
+      "inchesPer360": 16.54,
+      "style": "Tactical Competitive",
+      "verifiedAt": "2026-12-23T09:31:25.279Z"
     },
     {
       "key": "800dpi-41.2cm",
