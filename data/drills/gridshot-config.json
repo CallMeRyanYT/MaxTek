@@ -1,8 +1,8 @@
 {
   "mode": "gridshot",
   "name": "Gridshot 30s Flick Arena",
-  "revision": 192,
-  "updatedAt": "2026-12-23T11:56:27.791Z",
+  "revision": 193,
+  "updatedAt": "2026-12-23T12:31:36.382Z",
   "difficultyProfiles": {
     "pro": {
       "durationSec": 30,
@@ -15,10 +15,10 @@
     "competitive": {
       "durationSec": 30,
       "targetCount": 3,
-      "targetRadiusPx": 26,
-      "minSpacingPx": 67,
-      "spawnDelayMs": 0,
-      "calibratedAt": "2026-12-23T11:28:36.539Z"
+      "targetRadiusPx": 28,
+      "minSpacingPx": 70,
+      "spawnDelayMs": 15,
+      "calibratedAt": "2026-12-23T12:31:36.382Z"
     },
     "warmup": {
       "durationSec": 30,
