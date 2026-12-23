@@ -4,7 +4,6 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 
 ## Recent Calibration Updates
 
-- `2026-12-22 18:53:04Z` **[aim-drills]** — Verified strafe-tracking direction flip bounds for smooth and reactive aim routines.
 - `2026-12-22 19:02:02Z` **[sensitivity]** — Cross-checked ADS and hipfire scaling ratios across Source 2 and Unreal Engine titles.
 - `2026-12-22 19:05:22Z` **[network]** — Recorded local edge baseline latency at 9.7 ms to 1.1.1.1.
 - `2026-12-22 19:07:16Z` **[aim-drills]** — Reviewed target radius scaling and minimum spawn separation across flick and micro-correction drills.
@@ -64,3 +63,4 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 - `2026-12-23 09:30:38Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
 - `2026-12-23 09:43:19Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
 - `2026-12-23 09:48:06Z` **[network]** — Validated multi-region relay host lists and port 443 handshake timing baselines.
+- `2026-12-23 09:48:56Z` **[aim-drills]** — Reviewed target radius scaling and minimum spawn separation across flick and micro-correction drills.
