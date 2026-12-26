@@ -4,7 +4,6 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 
 ## Recent Calibration Updates
 
-- `2026-12-23 13:46:06Z` **[crosshair]** — Verified color luminance separation on cyan, emerald, and crimson crosshair profiles.
 - `2026-12-23 14:50:52Z` **[sensitivity]** — Validated 360° turn distance tables against common low, mid, and high eDPI presets.
 - `2026-12-23 14:51:55Z` **[crosshair]** — Verified color luminance separation on cyan, emerald, and crimson crosshair profiles.
 - `2026-12-23 14:52:41Z` **[crosshair]** — Verified color luminance separation on cyan, emerald, and crimson crosshair profiles.
@@ -64,3 +63,4 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 - `2026-12-27 21:43:15Z` **[network]** — Reviewed rolling ping average window behavior for EU, NA, and global edge relays.
 - `2026-12-27 21:51:24Z` **[network]** — Recorded local edge baseline latency at 8.5 ms to 1.1.1.1.
 - `2026-12-27 22:05:25Z` **[network]** — Recorded local edge baseline latency at 10 ms to 1.1.1.1.
+- `2026-12-27 22:05:59Z` **[aim-drills]** — Reviewed target radius scaling and minimum spawn separation across flick and micro-correction drills.
