@@ -1,8 +1,8 @@
 {
   "region": "apac",
   "label": "APAC Gaming Relays",
-  "revision": 429,
-  "updatedAt": "2026-12-27T02:13:56.903Z",
+  "revision": 430,
+  "updatedAt": "2026-12-27T21:41:16.214Z",
   "endpoints": [
     {
       "id": "ap-icn",
@@ -37,7 +37,6 @@
       "lastMeasuredMs": 31,
       "avgMeasuredMs": 31.6,
       "recentSamplesMs": [
-        31.2,
         31.7,
         30.4,
         30.9,
@@ -46,9 +45,10 @@
         33.3,
         31.2,
         32.3,
+        31,
         31
       ],
-      "checkedAt": "2026-12-27T02:13:56.903Z"
+      "checkedAt": "2026-12-27T21:41:16.214Z"
     },
     {
       "id": "ap-sin",
