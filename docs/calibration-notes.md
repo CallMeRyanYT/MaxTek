@@ -4,7 +4,6 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 
 ## Recent Calibration Updates
 
-- `2026-12-24 22:33:12Z` **[sensitivity]** — Cross-checked ADS and hipfire scaling ratios across Source 2 and Unreal Engine titles.
 - `2026-12-24 22:34:33Z` **[network]** — Recorded local edge baseline latency at 16.6 ms to 1.1.1.1.
 - `2026-12-24 22:54:39Z` **[crosshair]** — Reviewed center-gap contrast and dark-outline legibility across bright and shadowed map geometry.
 - `2026-12-24 22:57:03Z` **[aim-drills]** — Reviewed target radius scaling and minimum spawn separation across flick and micro-correction drills.
@@ -64,3 +63,4 @@ Structured preset calibration and verification notes for games, crosshairs, aim 
 - `2026-12-28 21:41:08Z` **[sensitivity]** — Verified yaw-normalized cm/360° conversions across tactical and tracking FPS titles at 400/800/1600 DPI.
 - `2026-12-28 21:41:10Z` **[crosshair]** — Checked 1080p and 1440p sub-pixel thickness clarity for micro-dot and open-gap presets.
 - `2026-12-28 21:41:12Z` **[crosshair]** — Verified color luminance separation on cyan, emerald, and crimson crosshair profiles.
+- `2026-12-28 21:41:17Z` **[aim-drills]** — Verified strafe-tracking direction flip bounds for smooth and reactive aim routines.
