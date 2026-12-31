@@ -4,8 +4,8 @@
   "engine": "Overwatch Engine",
   "yaw": 0.0066,
   "defaultFov": 103,
-  "revision": 170,
-  "updatedAt": "2026-12-27T22:16:12.077Z",
+  "revision": 171,
+  "updatedAt": "2026-12-31T22:07:18.845Z",
   "sensitivityTable": [
     {
       "key": "400dpi-43.5cm",
@@ -525,7 +525,7 @@
       "cmPer360": 40,
       "inchesPer360": 15.75,
       "style": "Tactical Competitive",
-      "verifiedAt": "2026-12-23T22:55:32.840Z"
+      "verifiedAt": "2026-12-31T22:07:18.845Z"
     },
     {
       "key": "3200dpi-34cm",
